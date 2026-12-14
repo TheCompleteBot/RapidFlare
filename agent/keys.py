@@ -80,6 +80,8 @@ class KeyPool:
             "free": split(env.get("GEMINI_FREE_MODELS") or "gemini-3.5-flash-lite,gemini-3.1-flash-lite"),
             "paid": split(env.get("GEMINI_PAID_MODELS") or "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash"),
         }
+        if env.get("GEMINI_MODELS"):  # one setting for every key (overrides the per-tier lists)
+            self.models = {tier: split(env["GEMINI_MODELS"]) for tier in self.models}
         rpm = {"free": int(env.get("GEMINI_FREE_RPM") or 12), "paid": int(env.get("GEMINI_PAID_RPM") or 60)}
         self.keys = keys
         # slot order = preference: by tier, then by model preference, then keys round-robin

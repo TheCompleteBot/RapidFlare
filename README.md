@@ -8,6 +8,7 @@ A pre-sales demo for a prospect that sells NVIDIA Jetson modules and partner edg
 
 | | |
 |---|---|
+| Demo Pack (for the Sales rep) | [`docs/demo_pack.md`](docs/demo_pack.md): use cases, 5 demo queries with recorded answers, questions, assumptions |
 | Catalog | [`output/catalog.xlsx`](output/catalog.xlsx): 20 products, 530 values, every value with file + page |
 | Evaluation | [`output/eval/report.md`](output/eval/report.md): 51 judged questions, retrieval benchmark, latency |
 | Workflow diagram | [`docs/workflow.png`](docs/workflow.png) (source: [`docs/workflow.drawio`](docs/workflow.drawio)) |
@@ -30,12 +31,12 @@ python -m tests.test_pipeline
 python -m tests.test_tools
 ```
 
-**Agent and web UI** need Gemini API keys in a `.env` file. Any variable whose name contains `KEY` is used; names containing `PAID` are treated as paid keys (fallback only):
+**Agent and web UI** need a Gemini API key in a `.env` file:
 
 ```bash
 # .env
-GEMINI_API_KEY=...            # free-tier key(s): GEMINI_API_KEY_2, ... as many as you have
-GEMINI_API_KEY_PAID=...       # optional paid key(s)
+GEMINI_API_KEY=...
+GEMINI_MODELS=gemini-3.7-flash   # optional: the model used in the evaluation below
 
 uvicorn app.main:app --port 8000      # then open http://127.0.0.1:8000
 ```
@@ -46,12 +47,11 @@ The UI has four tabs: **Chat**, **Ingestion & catalog** (upload PDFs, run ingest
 
 ```bash
 python -m tests.eval_search                                   # retrieval benchmark (26 queries)
-GEMINI_PAID_MODELS="gemini-3.7-flash,gemini-3.5-flash" \
-  python -m tests.eval_agent --config paid --workers 2 --resume   # 51 end-to-end questions
+python -m tests.eval_agent --workers 2 --resume              # 51 end-to-end questions
 python -m tests.eval_report                                   # metrics -> output/eval/report.md
 ```
 
-**Model settings** (optional, in `.env`): `GEMINI_FREE_MODELS` (default `gemini-3.5-flash-lite,gemini-3.1-flash-lite`) and `GEMINI_PAID_MODELS` (default `gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash`). The evaluation used Gemini 3.7 Flash on the paid keys: during testing, `gemini-3.8-flash` accepted plain requests but returned 429 for requests with tools.
+The evaluation used Gemini 3.7 Flash (`GEMINI_MODELS=gemini-3.7-flash`).
 
 ### API routes
 
@@ -63,7 +63,7 @@ python -m tests.eval_report                                   # metrics -> outpu
 | Catalog | `GET` | `/api/catalog/sheets`, `/api/catalog/sheet/{sheet}`, `/api/catalog/download` | browse / download the catalog |
 | Agent | `POST` | `/api/chat` | `{message, thread_id}` -> answer, citations, trace, verification |
 | | `GET` / `POST` | `/api/agent/graph`, `/api/agent/tools/{name}` | graph structure; run a tool directly |
-| Ops | `GET` | `/api/status`, `/api/keys`, `/api/eval/report` | health, key-pool usage (names only), evaluation |
+| Ops | `GET` | `/api/status`, `/api/eval/report` | health, evaluation report |
 
 ---
 
@@ -101,11 +101,27 @@ python -m tests.eval_report                                   # metrics -> outpu
 - **Sources is the provenance record.** It satisfies "record the source of every value" and keeps the original text next to the cleaned value, so nothing is lost when a value is normalized.
 - **Products is the entry point,** and doubles as a per-PDF ingestion report.
 - **Values appear twice** (family sheet + Sources). Both are generated in the same run, so they cannot drift; each layout serves a different question (compare vs. "where does this come from").
+- **Adding and removing items is easy.** Nothing in the catalog is edited by hand: it is rebuilt from the PDFs in one run (about 1 second for 20 datasheets), from the UI or `POST /api/ingest`.
+
+  | Change | What to do | What happens in the catalog |
+  |---|---|---|
+  | **Add a product** | drop its datasheet into `datasheets/` (or upload it in the UI) and re-run | a new row in its family sheet, its values in Sources, an entry in Products |
+  | **Remove a product** | delete its datasheet and re-run | its rows disappear from every sheet; nothing is left behind |
+  | **A product brings a new spec** | nothing | a new column appears in that family's sheet only; the other families are untouched |
+  | **A new kind of product** (a Device Type not seen before) | nothing | it gets its own family sheet; add one line in `pipeline/config.py` to group it with an existing family instead |
+  | **A datasheet is updated** | replace the PDF and re-run | the product's values and sources are refreshed |
+
+  At scale, re-running everything becomes the slow part; the plan in [Automating this for many companies](#automating-this-for-many-companies) re-extracts only new or changed PDFs.
 
 **How the structure is detected, not hardcoded**
 - **Columns** come from whatever attributes the tables contain; there is no attribute list in the code.
 - **Values are typed by shape:** `15–60 W` -> range, `275 TOPS` -> number + unit, `Yes/No` -> boolean, everything else stays text. An attribute becomes numeric only if every product's value for it has the same shape and unit, which stops look-alikes (Cellular `5G` / `4G/LTE`, PoE `802.3af` / `802.3at`) from being misread as numbers.
-- **Family:** (1) the datasheet's own `Device Type` row; (2) if there is none, similarity of the product's set of spec names to the typed products (Jaccard ≥ 0.5); (3) otherwise *Systems*, flagged for review if it doesn't resemble the other systems either. The 5 partner systems have no Device Type row; they are 0.10–0.16 similar to any module or kit and 0.63–0.87 similar to each other, so the split is clear. Every product's `family_reason` column records which rule decided.
+- **Family detection follows a waterfall (fallback hierarchy):** use the strongest evidence available, and only fall through to the next step when it is missing.
+  1. **Device Type present → take the family from it.** The datasheet states its own type (System-on-Module, Developer Kit, Board Kit). This is exact, and decides 15 of the 20 products.
+  2. **No Device Type → family detection by similarity.** Compare the product's set of spec names with the products already typed in step 1 (Jaccard ≥ 0.5) and take the family of the closest match.
+  3. **Still no match → default to Systems,** flagged for review if it doesn't resemble the other systems either.
+
+  The 5 partner systems have no Device Type row and fall through to step 3: they are only 0.10–0.16 similar to any module or kit, and 0.63–0.87 similar to each other, so the split is clear. Every product's `family_reason` column records which step decided.
 
 ---
 
@@ -164,7 +180,7 @@ For complex layouts, non-LLM document models (OCR, table-structure recognition s
 
 Full report: [`output/eval/report.md`](output/eval/report.md). 51 questions, judged by reading every answer, plus automatic rule checks.
 
-**Answers (paid keys, Gemini 3.7 Flash)**
+**Answers (Gemini 3.7 Flash)**
 
 | Metric | Before the prompt enhancer | With prompt enhancer + verifier fixes |
 |---|---|---|
@@ -212,7 +228,6 @@ The prompt enhancer receives every product **name** from the Products sheet, so 
 ### Other parts
 - **Search:** with 20 products, search compares the query embedding against all 20 vectors directly. At thousands of products this moves to a vector index (FAISS, pgvector, Qdrant).
 - **Conversation memory** is in-process: lost on restart and not shared between server workers. Production would use a persistent checkpointer (SQLite / Postgres) and trim or summarize long histories.
-- **API keys:** a key pool spreads calls over (key, model) slots with per-minute limits, using free keys first and paid keys as fallback.
 
 ---
 
