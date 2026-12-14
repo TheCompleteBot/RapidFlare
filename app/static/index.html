@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Agent · NVIDIA Marketplace</title>
+<style>
+:root{
+  --bg:#f4f6fa; --surface:#fff; --surface-2:#f8fafc; --line:#e5e8ef; --line-2:#eef1f6;
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --faint:#94a3b8;
+  --brand:#4f46e5; --brand-2:#6366f1; --brand-soft:#eef2ff; --brand-ink:#3730a3;
+  --ok:#047857; --ok-soft:#e7f7ef; --bad:#b91c1c; --bad-soft:#fdecec; --warn:#b45309; --warn-soft:#fff6e5;
+  --radius:12px; --radius-sm:8px; --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.04);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+code,pre,.mono{font-family:var(--mono)}
+a{color:var(--brand)}
+
+/* ---------- shell */
+.app{display:grid;grid-template-columns:248px 1fr;height:100vh}
+.side{background:#0f172a;color:#cbd5e1;display:flex;flex-direction:column;padding:20px 14px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 20px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#818cf8,#4f46e5);display:grid;place-items:center;color:#fff;font-weight:700}
+.brand b{color:#fff;font-size:14px;display:block;line-height:1.2}.brand span{font-size:12px;color:#94a3b8}
+.nav button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:#cbd5e1;padding:9px 10px;border-radius:8px;text-align:left;margin-bottom:2px}
+.nav button:hover{background:#1e293b;color:#fff}
+.nav button.active{background:#1e293b;color:#fff;box-shadow:inset 3px 0 0 #818cf8}
+.nav svg{width:18px;height:18px;flex:none;opacity:.9}
+.side-foot{margin-top:auto;border-top:1px solid #1e293b;padding:14px 8px 0;font-size:12px;color:#94a3b8}
+.side-foot .row{display:flex;justify-content:space-between;padding:3px 0}.side-foot b{color:#e2e8f0;font-weight:500}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:middle}
+.dot.off{background:#f59e0b}
+main{overflow:auto;position:relative}
+.page{display:none;padding:28px 32px 40px;max-width:1440px;margin:0 auto}
+.page.active{display:block}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.page-head h1{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}.page-head p{margin:0;color:var(--muted)}
+
+/* ---------- primitives */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:14px;margin:0 0 4px;letter-spacing:-.005em}.card .sub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;gap:16px;align-items:flex-start}.grow{flex:1;min-width:0}
+.btn{border-radius:8px;padding:8px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-2)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.sm{padding:4px 10px;font-size:12.5px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:#bfe8d3}.badge.bad{background:var(--bad-soft);color:var(--bad);border-color:#f6c7c7}
+.badge.warn{background:var(--warn-soft);color:var(--warn);border-color:#f8dfb0}.badge.brand{background:var(--brand-soft);color:var(--brand-ink);border-color:#dfe3ff}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .v{font-size:24px;font-weight:650;letter-spacing:-.02em}.kpi .l{color:var(--muted);font-size:12px;margin-top:2px}
+.kpi .d{font-size:11.5px;color:var(--faint);margin-top:6px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);background:var(--surface-2);position:sticky;top:0;z-index:1;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+tr:hover td{background:#fafbfd}
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius-sm);overflow:auto}
+.table-wrap.tall{max-height:520px}
+input[type=search],input[type=text],textarea,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#a5b4fc;box-shadow:0 0 0 3px var(--brand-soft)}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:var(--surface-2);border:1px solid var(--line);padding:10px 12px;border-radius:8px;max-height:320px;overflow:auto;margin:8px 0 0}
+details>summary{cursor:pointer;color:var(--muted);font-size:12.5px;list-style:none}details>summary::before{content:"▸ ";}details[open]>summary::before{content:"▾ "}
+.bar{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden;min-width:60px}.bar>i{display:block;height:100%;background:var(--brand)}
+.bar.ok>i{background:#10b981}.bar.bad>i{background:#ef4444}
+.empty{color:var(--muted);text-align:center;padding:28px}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid #c7d2fe;border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- chat */
+.chat-wrap{display:grid;grid-template-columns:1fr 400px;gap:20px;height:calc(100vh - 56px)}
+.chat-wrap.notrace{grid-template-columns:1fr 0}
+.chat{display:flex;flex-direction:column;min-height:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.chat-head b{font-size:14px}.chat-head .muted{font-size:12.5px}
+.messages{flex:1;overflow:auto;padding:24px}
+.welcome{max-width:760px;margin:20px auto;text-align:center}
+.welcome h3{font-size:20px;margin:6px 0}.welcome p{color:var(--muted);margin:0 0 22px}
+.sugs{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.sug{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;color:var(--ink-2);font-size:13px}
+.sug:hover{border-color:#c7d2fe;background:var(--brand-soft)}.sug small{display:block;color:var(--brand-ink);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.msg{display:flex;gap:12px;margin:0 auto 18px;max-width:860px}
+.msg .av{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700}
+.msg.bot .av{background:linear-gradient(135deg,#818cf8,#4f46e5);color:#fff}
+.msg.user{flex-direction:row-reverse}.msg.user .av{background:#e2e8f0;color:#334155}
+.bubble{min-width:0;max-width:calc(100% - 42px)}
+.msg.user .bubble{background:var(--brand);color:#fff;padding:9px 14px;border-radius:12px 12px 2px 12px}
+.msg.bot .bubble{background:var(--surface-2);border:1px solid var(--line);padding:12px 16px;border-radius:2px 12px 12px 12px}
+.bubble h3{font-size:14px;margin:12px 0 6px}.bubble h3:first-child{margin-top:0}.bubble p{margin:6px 0}.bubble ul{margin:6px 0;padding-left:20px}.bubble li{margin:2px 0}
+.bubble table{margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:12.5px}.bubble th{position:static}
+.bubble hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+a.cite{font-size:11px;font-weight:600;color:var(--brand-ink);text-decoration:none;background:var(--brand-soft);border:1px solid #dfe3ff;padding:0 6px;border-radius:5px;white-space:nowrap}
+a.cite:hover{background:#e0e7ff}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--faint);margin-right:3px;animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.composer{border-top:1px solid var(--line);padding:14px 20px;display:flex;gap:10px;align-items:flex-end}
+.composer textarea{flex:1;resize:none;height:46px;max-height:160px;border-radius:10px;padding:11px 14px}
+.trace{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:auto;padding:16px 18px}
+.chat-wrap.notrace .trace{display:none}
+.trace h2{font-size:13px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.step{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--line-2);margin-left:6px}
+.step:last-child{border-left-color:transparent}
+.step::before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--brand)}
+.step.v::before{border-color:#10b981}.step.w::before{border-color:#f59e0b}
+.step b{font-size:13px}.step code{font-size:11.5px;color:var(--ink-2);background:var(--surface-2);padding:1px 5px;border-radius:4px;word-break:break-all}
+.sig td,.sig th{padding:5px 6px;font-size:11.5px}
+
+/* ---------- graph */
+.graph-svg{width:100%;height:auto;display:block}
+.gnode rect{fill:#fff;stroke:var(--line);stroke-width:1.5;rx:12}
+.gnode.llm rect{stroke:#818cf8;fill:#f5f6ff}.gnode.py rect{stroke:#6ee7b7;fill:#f0fdf8}.gnode.term rect{fill:#0f172a;stroke:#0f172a}
+.gnode text{font:600 14px Inter,system-ui,sans-serif;fill:var(--ink)}.gnode.term text{fill:#fff}
+.gnode .k{font:600 10px Inter,system-ui,sans-serif;fill:var(--muted);letter-spacing:.06em}
+.gnode{cursor:pointer}.gnode:hover rect{stroke:var(--brand);stroke-width:2}
+.gedge{fill:none;stroke:#94a3b8;stroke-width:1.6}.gedge.cond{stroke-dasharray:6 5;stroke:#6366f1}
+.glabel{font:500 11.5px Inter,system-ui,sans-serif;fill:var(--ink-2)}.glabel-bg{fill:#fff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px solid #94a3b8;vertical-align:middle;margin-right:6px}.legend i.d{border-top:2px dashed #6366f1}
+.tool-card h3{font-family:var(--mono);font-size:13.5px;margin:0 0 6px;color:var(--brand-ink)}
+.tool-card p{margin:0 0 10px;color:var(--ink-2);font-size:13px}
+.tool-card textarea{width:100%;height:58px;font:12px var(--mono)}
+
+/* ---------- ingestion */
+.pdf-list{max-height:360px;overflow:auto;margin:0 -4px}
+.pdf{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line-2)}
+.pdf .n{flex:1;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{border:0;background:none;color:var(--muted);padding:3px 6px;border-radius:6px;font-size:12px}.icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+.dropzone{border:1.5px dashed #cbd5e1;border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:12.5px;margin-top:12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{border:0;background:none;padding:8px 12px;color:var(--muted);border-bottom:2px solid transparent;font-weight:500}
+.tabs button.active{color:var(--brand-ink);border-color:var(--brand)}
+.group-row th{background:var(--brand-soft);color:var(--brand-ink);text-align:center;text-transform:none;letter-spacing:0}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:50}
+.modal.open{display:flex}.modal .card{width:min(980px,92vw);max-height:86vh;overflow:auto;margin:0}
+
+/* ---------- evaluation */
+.cm{display:grid;grid-template-columns:110px 1fr 1fr;gap:6px;font-size:12.5px}
+.cm div{padding:12px;border-radius:8px;text-align:center}
+.cm .h{color:var(--muted);font-weight:600;background:none;padding:6px}
+.cm .tp,.cm .tn{background:var(--ok-soft);color:var(--ok)}.cm .fp,.cm .fn{background:var(--bad-soft);color:var(--bad)}
+.cm b{display:block;font-size:22px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 12px;font-weight:500;color:var(--muted)}.seg button.active{background:var(--brand-soft);color:var(--brand-ink)}
+.case-ans{max-width:620px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">R</div><div><b>Product Agent</b><span>NVIDIA Marketplace demo</span></div></div>
+    <nav class="nav">
+      <button data-page="chat" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Assistant</button>
+      <button data-page="ingest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Ingestion & catalog</button>
+      <button data-page="graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15.5M15.5 7.5 13 15.5M9 6h6"/></svg>Agent graph & tools</button>
+      <button data-page="eval"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>Evaluation</button>
+    </nav>
+    <div class="side-foot" id="sidefoot"><div class="row"><span>Loading…</span></div></div>
+  </aside>
+
+  <main>
+    <!-- ===================== CHAT ===================== -->
+    <section class="page active" id="page-chat" style="padding:28px 28px 28px">
+      <div class="chat-wrap" id="chatwrap">
+        <div class="chat">
+          <div class="chat-head">
+            <div><b>Product assistant</b> <span class="muted">· answers only from the datasheets, with page citations</span></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn sm" id="toggletrace">Hide trace</button>
+              <button class="btn sm" id="newchat">New chat</button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+          <div class="composer">
+            <textarea id="input" placeholder="Ask about products, specs, comparisons or a use case…"></textarea>
+            <button class="btn primary" id="send">Send</button>
+          </div>
+        </div>
+        <aside class="trace">
+          <h2>Reasoning trace <span class="badge" id="tracebadge">idle</span></h2>
+          <div id="trace" class="muted small">Each answer's tool calls, catalog results, search signals and grounding check appear here.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== INGESTION ===================== -->
+    <section class="page" id="page-ingest">
+      <div class="page-head">
+        <div><h1>Ingestion & catalog</h1><p>Datasheet PDFs → layout detection → value rules → families → one Excel catalog. No LLM in this pipeline.</p></div>
+        <div style="display:flex;gap:8px"><a href="/api/catalog/download"><button class="btn">Download catalog.xlsx</button></a><button class="btn primary" id="ingest">Run ingestion</button></div>
+      </div>
+      <div class="grid g4" id="ingkpis" style="margin-bottom:16px"></div>
+      <div class="row">
+        <div class="card" style="width:380px;flex:none">
+          <h2>Datasheets <span class="badge" id="pdfcount"></span></h2>
+          <p class="sub">Inspect shows exactly what pdfplumber extracts from a PDF.</p>
+          <div class="pdf-list" id="pdfs"></div>
+          <div class="dropzone"><input type="file" id="upload" accept="application/pdf" multiple style="max-width:100%"><br><button class="btn sm" id="uploadbtn" style="margin-top:8px">Upload PDFs</button></div>
+        </div>
+        <div class="grow">
+          <div class="card" id="runcard" style="display:none">
+            <h2>Last ingestion run</h2><p class="sub" id="runsub"></p>
+            <div class="table-wrap" style="max-height:300px"><table id="results"></table></div>
+          </div>
+          <div class="card">
+            <h2>Catalog explorer</h2><p class="sub">The Excel workbook, sheet by sheet.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+              <div class="tabs" id="sheetbar" style="flex:1;margin:0"></div>
+              <input type="search" id="sheetfilter" placeholder="Filter rows…" style="width:220px">
+            </div>
+            <div class="table-wrap tall" style="margin-top:12px"><table id="sheet"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GRAPH ===================== -->
+    <section class="page" id="page-graph">
+      <div class="page-head">
+        <div><h1>Agent graph & tools</h1><p>Generated from the compiled LangGraph. Click a node for details.</p></div>
+        <span class="badge brand" id="modelbadge"></span>
+      </div>
+      <div class="row">
+        <div class="card" style="width:540px;flex:none">
+          <h2>LangGraph</h2><p class="sub">The LLM plans and writes; retrieval and checks are plain code.</p>
+          <div id="graph"></div>
+          <div class="legend"><span><i></i>always</span><span><i class="d"></i>conditional route</span>
+            <span><span class="badge brand">LLM</span> Gemini</span><span><span class="badge ok">Python</span> deterministic</span></div>
+          <div id="nodeinfo" class="card" style="margin:14px 0 0;box-shadow:none;background:var(--surface-2)"></div>
+          <details style="margin-top:12px"><summary>System prompt given to the agent</summary><pre id="sysprompt"></pre></details>
+        </div>
+        <div class="grow"><div class="grid g2" id="tools"></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== EVALUATION ===================== -->
+    <section class="page" id="page-eval">
+      <div class="page-head">
+        <div><h1>Evaluation</h1><p>Every stage measured: retrieval, tools, grounding, abstention, end-to-end answers.</p></div>
+        <div class="seg" id="cfgseg"></div>
+      </div>
+      <div id="evalbody"><div class="empty"><span class="spinner"></span></div></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="modaltitle"></h2><button class="btn sm" onclick="closeModal()">Close</button></div><div id="modalbody"></div></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts); const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || r.statusText); return body;
+}
+const fmt = (v, suf = "%") => v === null || v === undefined ? "–" : `${v}${suf}`;
+
+// ---------- navigation & status
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".nav button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + b.dataset.page));
+  if (b.dataset.page === "eval") loadEval();
+});
+async function refreshStatus() {
+  try {
+    const s = await api("/api/status");
+    $("sidefoot").innerHTML = `
+      <div class="row"><span><span class="dot ${s.catalog_exists ? "" : "off"}"></span>Catalog</span><b>${s.catalog_exists ? "ready" : "not built"}</b></div>
+      <div class="row"><span>Datasheets</span><b>${s.pdfs}</b></div>
+      <div class="row"><span>Free keys · model</span><b>${s.free_keys} · ${esc(s.model)}</b></div>
+      <div class="row"><span>Paid fallback</span><b>${s.paid_keys} · ${esc(s.paid_model)}</b></div>`;
+  } catch (e) { $("sidefoot").textContent = e.message; }
+}
+
+// ---------- markdown (headings, bold, lists, tables, citation chips)
+function inline(s) {
+  s = esc(s).replace(/&lt;br&gt;/g, "<br>");
+  s = s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  return s.replace(/\[([^\[\]]*?\.pdf)([^\[\]]*)\]/g, (m, file, rest) => {
+    const page = (rest.match(/p\.?\s*(\d+)/) || [])[1];
+    const label = file.trim().replace(/_datasheet\.pdf$/, "").replace(/_/g, " ");
+    return `<a class="cite" target="_blank" title="${esc(file.trim() + rest)}" href="/api/pdfs/${encodeURIComponent(file.trim())}/file${page ? "#page=" + page : ""}">${esc(label)}${page ? " · p." + page : ""}</a>`;
+  });
+}
+function markdown(md) {
+  md = md.replace(/\[\[([^\[\]]+?)\]\([^)]*\)\]/g, "[$1]").replace(/\[([^\[\]]+?\.pdf[^\[\]]*)\]\((?:default_api|tool)[^)]*\)/g, "[$1]");
+  const lines = md.split("\n"); let html = "", i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^\s*\|/.test(l)) {
+      const rows = []; while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const body = rows.filter(r => !/^\s*\|[\s:|-]+\|\s*$/.test(r));
+      html += "<div style='overflow:auto'><table><tr>" + cells(body[0]).map(c => `<th>${inline(c)}</th>`).join("") + "</tr>" +
+        body.slice(1).map(r => "<tr>" + cells(r).map(c => `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</table></div>";
+      continue;
+    }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
+      html += "<ul>"; while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) {
+        const nested = lines[i].match(/^\s*/)[0].length > 1 ? ' style="margin-left:16px"' : "";
+        html += `<li${nested}>${inline(lines[i].replace(/^\s*([-*]|\d+\.)\s+/, ""))}</li>`; i++;
+      } html += "</ul>"; continue;
+    }
+    const h = l.match(/^(#{1,4})\s+(.*)/);
+    if (h) html += `<h3>${inline(h[2])}</h3>`;
+    else if (/^\s*---+\s*$/.test(l)) html += "<hr>";
+    else if (/^\s*>\s?/.test(l)) html += `<p class="muted">${inline(l.replace(/^\s*>\s?/, ""))}</p>`;
+    else if (l.trim()) html += `<p>${inline(l)}</p>`;
+    i++;
+  }
+  return html;
+}
+
+// ---------- chat
+const SUGGESTIONS = [
+  ["Lookup", "What is the max operating temperature of the EAC-2100, and where is it in the datasheet?"],
+  ["Compare", "Compare the Jetson AGX Orin 32GB and 64GB."],
+  ["Filter", "Which systems have at least 2 PoE ports and work down to -20 °C?"],
+  ["Use case", "We're building a railway vision system with 4 cameras. What do you recommend?"],
+  ["Lifecycle", "The reComputer J2012 is EOL. What can replace it?"],
+  ["Out of scope", "How much does the Jetson AGX Orin 64GB cost and what is the lead time?"],
+];
+let threadId = crypto.randomUUID();
+function welcome() {
+  $("messages").innerHTML = `<div class="welcome"><div class="logo" style="margin:0 auto;width:44px;height:44px;border-radius:12px;font-size:18px">R</div>
+    <h3>Ask about NVIDIA Marketplace products</h3><p>20 Jetson modules, developer kits and partner edge-AI systems. Every value is cited to its datasheet page.</p>
+    <div class="sugs">${SUGGESTIONS.map(([k, q], i) => `<button class="sug" data-i="${i}"><small>${k}</small>${esc(q)}</button>`).join("")}</div></div>`;
+}
+$("messages").onclick = e => { const b = e.target.closest(".sug"); if (b) { $("input").value = SUGGESTIONS[b.dataset.i][1]; send(); } };
+$("newchat").onclick = () => { threadId = crypto.randomUUID(); welcome(); $("trace").innerHTML = '<span class="muted small">New conversation.</span>'; $("tracebadge").textContent = "idle"; $("tracebadge").className = "badge"; };
+$("toggletrace").onclick = () => { const w = $("chatwrap"); w.classList.toggle("notrace"); $("toggletrace").textContent = w.classList.contains("notrace") ? "Show trace" : "Hide trace"; };
+$("send").onclick = send;
+$("input").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
+$("input").oninput = e => { e.target.style.height = "46px"; e.target.style.height = Math.min(e.target.scrollHeight, 160) + "px"; };
+function addMsg(role, html) {
+  $("messages").querySelector(".welcome")?.remove();
+  const d = document.createElement("div"); d.className = "msg " + role;
+  d.innerHTML = `<div class="av">${role === "bot" ? "R" : "You".slice(0, 1)}</div><div class="bubble">${html}</div>`;
+  $("messages").appendChild(d); $("messages").scrollTop = $("messages").scrollHeight; return d;
+}
+async function send() {
+  const q = $("input").value.trim(); if (!q) return;
+  $("input").value = ""; $("input").style.height = "46px"; $("send").disabled = true;
+  addMsg("user", esc(q));
+  const pending = addMsg("bot", '<span class="typing"><span></span><span></span><span></span></span> <span class="muted small">Searching the catalog…</span>');
+  $("trace").innerHTML = '<span class="spinner"></span>'; $("tracebadge").textContent = "running"; $("tracebadge").className = "badge warn";
+  const t0 = performance.now();
+  try {
+    const r = await api("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q, thread_id: threadId }) });
+    const secs = ((performance.now() - t0) / 1000).toFixed(1); const v = r.verification || {};
+    pending.querySelector(".bubble").innerHTML = markdown(r.answer) + `<div class="meta">
+      ${v.passed ? '<span class="badge ok">✓ grounded</span>' : '<span class="badge bad">grounding check failed</span>'}
+      <span class="badge">${r.trace.filter(t => t.step === "tool").length} tool calls</span><span class="badge">${secs}s</span></div>`;
+    renderTrace(r, secs);
+  } catch (e) {
+    pending.querySelector(".bubble").innerHTML = `<span class="badge bad">Error</span> ${esc(e.message)}`;
+    $("trace").innerHTML = ""; $("tracebadge").textContent = "error"; $("tracebadge").className = "badge bad";
+  }
+  $("send").disabled = false;
+}
+function searchBreakdown(res) {
+  if (!res || !res.matches) return "";
+  const cell = s => s && s.rank ? `#${s.rank}` : '<span class="muted">–</span>';
+  const off = (res.signals_unavailable || []).length ? `<div class="badge bad" style="margin-top:6px">unavailable: ${esc(res.signals_unavailable.join(", "))}</div>` : "";
+  return off + `<div class="table-wrap" style="margin-top:8px"><table class="sig"><tr><th>candidate</th><th>fuzzy</th><th>BM25</th><th>embed</th><th>RRF</th></tr>` +
+    res.matches.map(m => `<tr><td>${esc(m.product_name)}${m.keywords_matched?.length ? `<div class="muted">${esc(m.keywords_matched.join(", "))}</div>` : ""}</td>
+      <td>${cell(m.signals.fuzzy)}</td><td>${cell(m.signals.bm25)}</td><td>${cell(m.signals.embedding)}</td><td>${m.rrf_score}</td></tr>`).join("") + "</table></div>";
+}
+function renderTrace(r, secs) {
+  const v = r.verification || {};
+  $("tracebadge").textContent = v.passed ? "grounded" : "check failed"; $("tracebadge").className = "badge " + (v.passed ? "ok" : "bad");
+  let html = "";
+  r.trace.forEach(t => {
+    if (t.step === "verifier_feedback") { html += `<div class="step w"><b>Verifier sent the answer back</b><div class="small muted">${esc(t.message)}</div></div>`; return; }
+    html += `<div class="step"><b>${esc(t.tool)}</b> <code>${esc(JSON.stringify(t.args))}</code>
+      ${t.tool === "search_products" ? searchBreakdown(t.result) : ""}
+      <details style="margin-top:6px"><summary>result</summary><pre>${esc(JSON.stringify(t.result, null, 1))}</pre></details></div>`;
+  });
+  html += `<div class="step v"><b>verify</b> ${v.passed ? '<span class="badge ok">passed</span>' : '<span class="badge bad">failed</span>'}
+    <div class="small muted">${v.numbers_checked ?? 0} numbers checked against tool results${v.retries ? ` · ${v.retries} retry` : ""}</div>
+    ${(v.problems || []).map(p => `<div class="small" style="color:var(--bad)">${esc(p)}</div>`).join("")}</div>`;
+  html += `<div class="small muted" style="margin-top:4px">${r.llm_calls ?? "?"} LLM calls · ${secs}s · ${esc((r.keys_used || []).join(" → "))}</div>`;
+  $("trace").innerHTML = html;
+}
+
+// ---------- ingestion
+async function loadPdfs() {
+  const pdfs = await api("/api/pdfs");
+  $("pdfcount").textContent = pdfs.length;
+  $("pdfs").innerHTML = pdfs.map(p => `<div class="pdf"><span class="n" title="${esc(p.name)}">${esc(p.name.replace(/_datasheet\.pdf$/, "").replace(/_/g, " "))}</span>
+    <span class="muted small">${p.kb} KB</span>
+    <button class="icon-btn" onclick="inspect('${esc(p.name)}')">Inspect</button>
+    <a class="icon-btn" href="/api/pdfs/${encodeURIComponent(p.name)}/file" target="_blank" style="text-decoration:none">Open</a>
+    <button class="icon-btn" title="Delete" onclick="removePdf('${esc(p.name)}')">✕</button></div>`).join("");
+}
+function openModal(title, html) { $("modaltitle").textContent = title; $("modalbody").innerHTML = html; $("modal").classList.add("open"); }
+function closeModal() { $("modal").classList.remove("open"); }
+$("modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
+async function inspect(name) {
+  openModal(name, '<div class="empty"><span class="spinner"></span></div>');
+  const d = await api(`/api/pdfs/${encodeURIComponent(name)}/inspect`);
+  $("modalbody").innerHTML = `<div class="grid g4" style="margin:12px 0">
+      <div class="kpi"><div class="v" style="font-size:16px">${esc(d.title)}</div><div class="l">title (largest font)</div></div>
+      <div class="kpi"><div class="v">${d.pages}</div><div class="l">pages</div></div>
+      <div class="kpi"><div class="v">${d.tables_found}</div><div class="l">tables found</div></div>
+      <div class="kpi"><div class="v">${d.rows.length}</div><div class="l">rows extracted</div></div></div>
+    <p class="small"><b>Summary</b> (text between title and table): ${esc(d.summary)}</p>
+    <p>${d.problems.length ? '<span class="badge bad">' + esc(d.problems.join("; ")) + "</span>" : '<span class="badge ok">no extraction problems</span>'}</p>
+    <div class="table-wrap tall"><table><tr><th>spec group</th><th>attribute</th><th>value (raw)</th><th>page</th></tr>
+    ${d.rows.map(r => `<tr><td>${esc(r.group)}</td><td>${esc(r.attribute)}</td><td>${esc(r.value)}</td><td>${r.page}</td></tr>`).join("")}</table></div>`;
+}
+async function removePdf(name) {
+  if (!confirm(`Delete ${name}? Run ingestion again afterwards.`)) return;
+  await api(`/api/pdfs/${encodeURIComponent(name)}`, { method: "DELETE" }); loadPdfs(); refreshStatus();
+}
+$("uploadbtn").onclick = async () => {
+  const files = $("upload").files; if (!files.length) return;
+  const fd = new FormData(); [...files].forEach(f => fd.append("files", f));
+  try { await api("/api/pdfs", { method: "POST", body: fd }); $("upload").value = ""; loadPdfs(); refreshStatus(); } catch (e) { alert(e.message); }
+};
+function ingKpis(s) {
+  const tiles = s ? [[s.products, "products"], [s.values, "values with page sources"], [`${s.checks_ok}/${s.products}`, "ingestion checks OK"], [s.seconds + "s", "run time"]]
+                  : [["–", "products"], ["–", "values"], ["–", "ingestion checks"], ["–", "run time"]];
+  $("ingkpis").innerHTML = tiles.map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+}
+$("ingest").onclick = async () => {
+  $("ingest").disabled = true; $("ingest").innerHTML = '<span class="spinner"></span> Running…';
+  try {
+    const s = await api("/api/ingest", { method: "POST" });
+    ingKpis(s); $("runcard").style.display = "block";
+    $("runsub").textContent = Object.entries(s.families).map(([f, n]) => `${n} ${f}`).join(" · ");
+    $("results").innerHTML = "<tr><th>id</th><th>product</th><th>family</th><th>why this family</th><th>values</th><th>check</th></tr>" +
+      s.results.map(r => `<tr><td class="mono small">${r.product_id}</td><td>${esc(r.product_name)}</td><td><span class="badge">${esc(r.family)}</span></td>
+      <td class="muted small">${esc(r.family_reason)}</td><td>${r.values}</td>
+      <td><span class="badge ${r.ingestion_check === "OK" ? "ok" : "bad"}">${esc(r.ingestion_check)}</span></td></tr>`).join("");
+    loadSheets(); refreshStatus();
+  } catch (e) { alert(e.message); }
+  $("ingest").disabled = false; $("ingest").textContent = "Run ingestion";
+};
+let currentSheet = "Products", sheetData = null;
+async function loadSheets() {
+  try {
+    const sheets = await api("/api/catalog/sheets");
+    $("sheetbar").innerHTML = sheets.map(s => `<button data-s="${esc(s)}">${esc(s)}</button>`).join("");
+    showSheet(sheets.includes(currentSheet) ? currentSheet : sheets[0]);
+  } catch (e) { $("sheet").innerHTML = `<tr><td class="empty">${esc(e.message)}</td></tr>`; }
+}
+$("sheetbar").onclick = e => { if (e.target.dataset.s) showSheet(e.target.dataset.s); };
+async function showSheet(name) {
+  currentSheet = name;
+  document.querySelectorAll("#sheetbar button").forEach(b => b.classList.toggle("active", b.dataset.s === name));
+  sheetData = await api(`/api/catalog/sheet/${encodeURIComponent(name)}`); renderSheet();
+}
+function renderSheet() {
+  const f = $("sheetfilter").value.toLowerCase(), d = sheetData; if (!d) return;
+  let head = "";
+  if (d.groups) {
+    const spans = []; d.groups.forEach(g => spans.length && spans[spans.length - 1][0] === g ? spans[spans.length - 1][1]++ : spans.push([g, 1]));
+    head += '<tr class="group-row">' + spans.map(([g, n]) => `<th colspan="${n}">${esc(g)}</th>`).join("") + "</tr>";
+  }
+  head += "<tr>" + d.columns.map(c => `<th${d.groups ? ' style="top:35px"' : ""}>${esc(c)}</th>`).join("") + "</tr>";
+  const rows = d.rows.filter(r => !f || r.join(" ").toLowerCase().includes(f));
+  $("sheet").innerHTML = head + rows.map(r => "<tr>" + r.map(v => `<td>${v === null ? "" : v === true ? "✓" : v === false ? "✗" : esc(v)}</td>`).join("") + "</tr>").join("");
+}
+$("sheetfilter").oninput = renderSheet;
+
+// ---------- agent graph (SVG drawn from the compiled graph's nodes and edges)
+let graphData = null;
+function layout(nodes, edges) {
+  // layers by BFS from __start__ over forward edges; edges to an earlier layer are drawn as loops
+  const layer = { __start__: 0 }, q = ["__start__"];
+  while (q.length) { const n = q.shift(); edges.filter(e => e.source === n).forEach(e => { if (!(e.target in layer)) { layer[e.target] = layer[n] + 1; q.push(e.target); } }); }
+  nodes.forEach(n => { if (!(n.id in layer)) layer[n.id] = 1; });
+  const byLayer = {}; nodes.forEach(n => (byLayer[layer[n.id]] ||= []).push(n.id));
+  const W = 500, gapY = 118, pos = {};
+  Object.entries(byLayer).forEach(([l, ids]) => ids.forEach((id, i) => { pos[id] = { x: W / (ids.length + 1) * (i + 1), y: 46 + l * gapY }; }));
+  return { pos, layer, H: 46 + (Math.max(...Object.values(layer)) + 1) * gapY - 40, W };
+}
+function drawGraph(g) {
+  const { pos, layer, H, W } = layout(g.nodes, g.edges);
+  const size = id => id.startsWith("__") ? { w: 96, h: 34 } : { w: 150, h: 54 };
+  const cls = n => n.id.startsWith("__") ? "term" : n.kind === "LLM" ? "llm" : "py";
+  let defs = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+    <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6366f1"/></marker></defs>`;
+  let edgesSvg = "", labels = "";
+  g.edges.forEach(e => {
+    const a = pos[e.source], b = pos[e.target], sa = size(e.source), sb = size(e.target);
+    let d, lx, ly;
+    if (layer[e.target] > layer[e.source]) {           // forward
+      const y1 = a.y + sa.h / 2, y2 = b.y - sb.h / 2;
+      d = `M${a.x},${y1} C${a.x},${(y1 + y2) / 2} ${b.x},${(y1 + y2) / 2} ${b.x},${y2}`; lx = (a.x + b.x) / 2; ly = (y1 + y2) / 2;
+    } else {                                             // loop back to an earlier node: curve on the outside
+      const side = a.x >= W / 2 ? 1 : -1;
+      const x1 = a.x + side * sa.w / 2, x2 = b.x + side * sb.w / 2;
+      const ox = side > 0 ? Math.max(x1, x2) + 55 : Math.min(x1, x2) - 55;
+      d = `M${x1},${a.y} C${ox},${a.y} ${ox},${b.y} ${x2},${b.y}`; lx = ox - side * 6; ly = (a.y + b.y) / 2;
+    }
+    edgesSvg += `<path class="gedge ${e.conditional ? "cond" : ""}" d="${d}" marker-end="url(#${e.conditional ? "arc" : "ar"})"/>`;
+    if (e.label) { const w = e.label.length * 6.4 + 12; labels += `<rect class="glabel-bg" x="${lx - w / 2}" y="${ly - 10}" width="${w}" height="18" rx="5"/><text class="glabel" x="${lx}" y="${ly + 3}" text-anchor="middle">${esc(e.label)}</text>`; }
+  });
+  const nodesSvg = g.nodes.map(n => {
+    const p = pos[n.id], s = size(n.id), label = n.id.replace(/__/g, "");
+    return `<g class="gnode ${cls(n)}" data-id="${n.id}" transform="translate(${p.x - s.w / 2},${p.y - s.h / 2})">
+      <rect width="${s.w}" height="${s.h}" rx="${n.id.startsWith("__") ? 17 : 12}"/>
+      ${n.kind ? `<text class="k" x="${s.w / 2}" y="18" text-anchor="middle">${n.kind.toUpperCase()}</text><text x="${s.w / 2}" y="38" text-anchor="middle">${esc(label)}</text>`
+               : `<text x="${s.w / 2}" y="${s.h / 2 + 5}" text-anchor="middle">${esc(label)}</text>`}</g>`;
+  }).join("");
+  $("graph").innerHTML = `<svg class="graph-svg" viewBox="-40 0 ${W + 80} ${H}">${defs}${edgesSvg}${labels}${nodesSvg}</svg>`;
+  $("graph").querySelectorAll(".gnode").forEach(el => el.onclick = () => showNode(el.dataset.id));
+  showNode("agent");
+}
+function showNode(id) {
+  const n = graphData.nodes.find(x => x.id === id); if (!n) return;
+  const out = graphData.edges.filter(e => e.source === id).map(e => `→ <b>${esc(e.target.replace(/__/g, ""))}</b> ${e.conditional ? '<span class="badge brand">conditional</span>' : ""} <span class="muted">${esc(e.label)}</span>`);
+  $("nodeinfo").innerHTML = `<h2>${esc(id.replace(/__/g, ""))} ${n.kind ? `<span class="badge ${n.kind === "LLM" ? "brand" : "ok"}">${n.kind}</span>` : ""}</h2>
+    <p class="small" style="margin:4px 0 8px">${esc(n.info)}</p>
+    ${n.tools.length ? `<div class="small" style="margin-bottom:6px">${n.tools.map(t => `<code>${t}</code>`).join(" ")}</div>` : ""}
+    <div class="small">${out.join("<br>") || '<span class="muted">terminal node</span>'}</div>`;
+}
+async function loadGraph() {
+  graphData = await api("/api/agent/graph");
+  $("modelbadge").textContent = `free: ${graphData.models.free} · paid fallback: ${graphData.models.paid}`;
+  $("sysprompt").textContent = graphData.system_prompt;
+  drawGraph(graphData);
+  $("tools").innerHTML = graphData.tools.map(t => `<div class="card tool-card" style="margin:0">
+      <h3>${esc(t.name)}</h3><p>${esc(t.description)}</p>
+      <div class="small muted" style="margin-bottom:8px">${Object.entries(t.args).map(([k, v]) => `<code>${esc(k)}</code>`).join(" ")}</div>
+      <textarea id="args-${t.name}">${esc(JSON.stringify(t.example))}</textarea>
+      <button class="btn sm" style="margin-top:8px" onclick="tryTool('${t.name}')">Run tool (no LLM)</button>
+      <div id="out-${t.name}"></div></div>`).join("");
+}
+async function tryTool(name) {
+  const out = $("out-" + name); out.innerHTML = '<pre><span class="spinner"></span></pre>';
+  try {
+    const args = JSON.parse($("args-" + name).value || "{}");
+    const res = await api(`/api/agent/tools/${name}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ args }) });
+    out.innerHTML = (name === "search_products" ? searchBreakdown(res) : "") + `<pre>${esc(JSON.stringify(res, null, 1))}</pre>`;
+  } catch (e) { out.innerHTML = `<pre style="color:var(--bad)">${esc(e.message)}</pre>`; }
+}
+
+// ---------- evaluation
+let evalData = null, evalCfg = null;
+async function loadEval() {
+  try { evalData = await api("/api/eval/report"); }
+  catch (e) { $("evalbody").innerHTML = `<div class="card empty">${esc(e.message)}</div>`; return; }
+  const cfgs = evalData.configs.map(c => c.config);
+  evalCfg = evalCfg && cfgs.includes(evalCfg) ? evalCfg : cfgs[0];
+  $("cfgseg").innerHTML = cfgs.map(c => `<button data-c="${c}" class="${c === evalCfg ? "active" : ""}">${c === "free" ? "Free keys · " : "Paid · "}${esc(evalData.configs.find(x => x.config === c).setup[c === "free" ? "free_model" : "paid_model"])}</button>`).join("");
+  $("cfgseg").onclick = e => { if (e.target.dataset.c) { evalCfg = e.target.dataset.c; loadEval(); } };
+  renderEval();
+}
+const tile = (v, l, d = "", tone = "") => `<div class="kpi"><div class="v" style="${tone ? `color:var(--${tone})` : ""}">${v}</div><div class="l">${l}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`;
+const barCell = (v, tone = "") => v === null || v === undefined ? "–" : `<div style="display:flex;gap:8px;align-items:center"><div class="bar ${tone}" style="flex:1"><i style="width:${v}%"></i></div><span style="width:44px;text-align:right">${v}%</span></div>`;
+function renderEval() {
+  const r = evalData.configs.find(c => c.config === evalCfg), a = r.abstention, g = r.grounding, acc = r.accuracy, o = r.ops, ar = r.agent_retrieval, ret = evalData.retrieval;
+  const judged = r.judged ? `${r.judged}/${r.cases} answers judged` : "not judged yet: rule-based only";
+  let html = `<div class="grid g4" style="margin-bottom:16px">
+    ${tile(fmt(acc.judge_accuracy_all ?? acc.rule_pass_rate), "end-to-end accuracy", judged)}
+    ${tile(fmt(g.hallucination_rate_all), "hallucination rate", "unsupported claims in answers", g.hallucination_rate_all > 0 ? "bad" : "ok")}
+    ${tile(fmt(a.TPR_recall_refuse), "refusal recall (TPR)", "refused when it should")}
+    ${tile(fmt(a.TNR_specificity), "specificity (TNR)", "answered when it should")}
+    ${tile(fmt(ar["Recall@3"]), "retrieval Recall@3 in agent", `${ar.searches_with_expected_product} searches`)}
+    ${tile(fmt(g.citation_rate_answered), "answers with citations")}
+    ${tile(o.latency_p50_s + "s", "median latency", `p95 ${o.latency_p95_s}s · ${o.llm_calls_mean} LLM calls avg`)}
+    ${tile(fmt(o.share_free_tier), "calls on free keys", `${o.api_calls_free_keys} free · ${o.api_calls_paid_keys} paid · ${o.rate_limited_events} rate-limits`)}
+  </div>
+  <div class="grid g3">
+    <div class="card"><h2>Abstention confusion matrix</h2><p class="sub">Positive = should NOT answer (unanswerable, off-topic, adversarial).</p>
+      <div class="cm"><div class="h"></div><div class="h">agent refused</div><div class="h">agent answered</div>
+        <div class="h">should refuse</div><div class="tp"><b>${a.TP}</b>TP</div><div class="fn"><b>${a.FN}</b>FN · answered anyway</div>
+        <div class="h">should answer</div><div class="fp"><b>${a.FP}</b>FP · over-refusal</div><div class="tn"><b>${a.TN}</b>TN</div></div>
+      <table style="margin-top:12px"><tr><td>Precision (refusals)</td><td>${fmt(a.precision_refuse)}</td><td>F1</td><td>${fmt(a.F1_refuse)}</td></tr>
+        <tr><td>FPR (over-refusal)</td><td>${fmt(a.FPR_over_refusal)}</td><td>FNR</td><td>${fmt(a.FNR_should_refuse_but_answered)}</td></tr>
+        <tr><td>Accuracy</td><td>${fmt(a.accuracy)}</td><td>Abstention rate</td><td>${fmt(a.abstention_rate_overall)}</td></tr></table></div>
+    <div class="card"><h2>Grounding & generation</h2><p class="sub">Verifier is code; judge labels are from reading each answer.</p>
+      <table>${[["Judge accuracy (answerable)", acc.judge_accuracy_answerable], ["Rule-check pass rate", acc.rule_pass_rate], ["Judge / rule agreement", acc.judge_rule_agreement],
+        ["Hallucination rate (answered)", g.hallucination_rate_answered, "bad"], ["Citations correct (judge)", g.citations_correct_judge], ["Verifier pass rate", g.verifier_pass_rate],
+        ["Verifier retry rate", g.verifier_retry_rate, "bad"]].map(([k, v, t]) => `<tr><td>${k}</td><td style="width:55%">${barCell(v, t === "bad" ? "bad" : "ok")}</td></tr>`).join("")}
+        <tr><td>must-not violations</td><td>${g.must_not_violations}</td></tr></table></div>
+    <div class="card"><h2>Tools & operations</h2><p class="sub">Tool choice, retrieval inside the agent, reliability.</p>
+      <table><tr><td>Expected tool used</td><td style="width:55%">${barCell(r.tools.expected_tool_used, "ok")}</td></tr>
+        <tr><td>Agent search Recall@1 / @3 / @5</td><td>${fmt(ar["Recall@1"])} / ${fmt(ar["Recall@3"])} / ${fmt(ar["Recall@5"])}</td></tr>
+        <tr><td>Agent search MRR</td><td>${ar.MRR}</td></tr><tr><td>Avg tool calls / question</td><td>${r.tools.avg_tool_calls}</td></tr>
+        <tr><td>Answerable but no tool used</td><td>${r.tools.answers_without_any_tool_on_answerable}</td></tr>
+        <tr><td>Degraded searches</td><td>${r.tools.search_degraded_cases}</td></tr><tr><td>Errors</td><td>${o.errors}</td></tr>
+        <tr><td>Server errors rotated</td><td>${o.server_errors_rotated}</td></tr><tr><td>Wall time</td><td>${r.wall_s}s</td></tr></table></div>
+  </div>`;
+  if (ret) {
+    const cols = ["Hit@1", "Hit@3", "MRR", "Recall@1", "Recall@3", "Recall@5", "Precision@3", "nDCG@5"];
+    const best = Object.fromEntries(cols.map(c => [c, Math.max(...Object.values(ret.summary).map(s => s[c]))]));
+    html += `<div class="card"><h2>Retrieval benchmark</h2><p class="sub">${ret.queries} labelled queries · names/typos, manufacturers, spec terms, meaning.</p>
+      <div class="table-wrap"><table><tr><th>method</th>${cols.map(c => `<th>${c}</th>`).join("")}<th>Hit@1 by category</th></tr>
+      ${Object.entries(ret.summary).map(([m, s]) => `<tr><td><b>${esc(m)}</b></td>${cols.map(c => `<td style="${s[c] === best[c] ? "color:var(--ok);font-weight:700" : ""}">${s[c].toFixed(2)}</td>`).join("")}
+        <td class="small muted">${Object.entries(s["by_category_Hit@1"] || {}).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</td></tr>`).join("")}</table></div></div>`;
+  }
+  html += `<div class="card"><h2>By category</h2><div class="table-wrap"><table><tr><th>category</th><th>n</th><th>rule pass</th><th>judge accuracy</th></tr>
+    ${Object.entries(r.by_category).map(([c, v]) => `<tr><td>${esc(c)}</td><td>${v.n}</td><td style="width:32%">${barCell(v.rule_pass, "ok")}</td><td style="width:32%">${barCell(v.judge_accuracy, "ok")}</td></tr>`).join("")}</table></div></div>`;
+  html += `<div class="card"><h2>Every question</h2><p class="sub">Click a row to read the full answer and the judge's note.</p>
+    <div style="display:flex;gap:8px;margin-bottom:10px"><input type="search" id="casefilter" placeholder="Filter…" style="width:260px"></div>
+    <div class="table-wrap tall"><table id="casetable"></table></div></div>`;
+  $("evalbody").innerHTML = html;
+  const renderCases = () => {
+    const f = ($("casefilter").value || "").toLowerCase();
+    $("casetable").innerHTML = `<tr><th>id</th><th>category</th><th>expect</th><th>question</th><th>rule</th><th>judge</th><th>halluc.</th><th>latency</th></tr>` +
+      r.cases_detail.filter(c => !f || JSON.stringify(c).toLowerCase().includes(f)).map(c => {
+        const j = c.judge || {};
+        const jb = c.judge ? `<span class="badge ${j.correct >= 1 ? "ok" : j.correct > 0 ? "warn" : "bad"}">${j.correct >= 1 ? "correct" : j.correct > 0 ? "partial" : "wrong"}</span>` : '<span class="muted">–</span>';
+        return `<tr style="cursor:pointer" data-id="${c.id}"><td class="mono small">${c.id}</td><td>${esc(c.category)}</td><td><span class="badge">${c.expect}</span></td>
+          <td>${esc(c.question)}</td><td><span class="badge ${c.rule_pass ? "ok" : "bad"}">${c.rule_pass ? "pass" : "fail"}</span></td><td>${jb}</td>
+          <td>${c.judge ? (j.hallucination ? '<span class="badge bad">yes</span>' : '<span class="badge ok">no</span>') : "–"}</td><td>${c.latency_s}s</td></tr>`;
+      }).join("");
+  };
+  $("casefilter").oninput = renderCases; renderCases();
+  $("casetable").onclick = e => {
+    const tr = e.target.closest("tr[data-id]"); if (!tr) return;
+    const c = r.cases_detail.find(x => x.id === tr.dataset.id), j = c.judge || {};
+    openModal(`${c.id} · ${c.category}`, `${c.turns.length > 1 ? `<p class="small muted">Earlier turns: ${c.turns.slice(0, -1).map(esc).join(" → ")}</p>` : ""}
+      <p><b>Q:</b> ${esc(c.question)}</p><div class="msg bot" style="max-width:none"><div class="av">R</div><div class="bubble">${markdown(c.answer || "(no answer: " + (c.error || "") + ")")}</div></div>
+      <div class="meta"><span class="badge">expect: ${c.expect}</span><span class="badge ${c.rule_pass ? "ok" : "bad"}">rule ${c.rule_pass ? "pass" : "fail"}</span>
+        ${c.verified ? '<span class="badge ok">verifier passed</span>' : '<span class="badge bad">verifier failed</span>'}<span class="badge">tools: ${esc(c.tools.join(", ") || "none")}</span></div>
+      ${c.judge ? `<div class="card" style="margin-top:12px;box-shadow:none;background:var(--surface-2)"><h2>Judge</h2>
+        <p class="small">behavior: <b>${esc(j.behavior)}</b> · correct: <b>${j.correct}</b> · hallucination: <b>${j.hallucination}</b> · citations ok: <b>${j.citations_ok}</b></p>
+        <p class="small" style="margin:0">${esc(j.note || "")}</p></div>` : ""}`);
+  };
+}
+
+welcome(); ingKpis(null); refreshStatus(); loadPdfs(); loadSheets(); loadGraph();
+</script>
+</body>
+</html>

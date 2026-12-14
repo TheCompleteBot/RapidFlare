@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+datasheets/
+fde-datasheets.zip
+demo.html
+example_catalog.xlsx
+~$*.xlsx
+
+# local / generated
+.claude/
+output/server.log
+output/embeddings_cache.json
+output/eval/log_*.txt
+output/eval/run_*.json

@@ -1,0 +1,2491 @@
+{
+ "queries": 26,
+ "summary": {
+  "current search_products": {
+   "Hit@1": 0.38461538461538464,
+   "Hit@3": 0.38461538461538464,
+   "MRR": 0.38461538461538464,
+   "Recall@1": 0.38461538461538464,
+   "Recall@3": 0.38461538461538464,
+   "Recall@5": 0.38461538461538464,
+   "Precision@3": 0.12820512820512822,
+   "nDCG@5": 0.38461538461538464,
+   "by_category_Hit@1": {
+    "name / typo": "6/6",
+    "manufacturer / line": "4/4",
+    "spec term": "0/7",
+    "meaning": "0/9"
+   }
+  },
+  "fuzzy only": {
+   "Hit@1": 0.34615384615384615,
+   "Hit@3": 0.34615384615384615,
+   "MRR": 0.34615384615384615,
+   "Recall@1": 0.34615384615384615,
+   "Recall@3": 0.34615384615384615,
+   "Recall@5": 0.34615384615384615,
+   "Precision@3": 0.11538461538461539,
+   "nDCG@5": 0.34615384615384615,
+   "by_category_Hit@1": {
+    "name / typo": "6/6",
+    "manufacturer / line": "3/4",
+    "spec term": "0/7",
+    "meaning": "0/9"
+   }
+  },
+  "BM25 only": {
+   "Hit@1": 0.7307692307692307,
+   "Hit@3": 0.8846153846153846,
+   "MRR": 0.8012820512820512,
+   "Recall@1": 0.6346153846153846,
+   "Recall@3": 0.8461538461538461,
+   "Recall@5": 0.8846153846153846,
+   "Precision@3": 0.3717948717948717,
+   "nDCG@5": 0.8237347383960898,
+   "by_category_Hit@1": {
+    "name / typo": "3/6",
+    "manufacturer / line": "4/4",
+    "spec term": "7/7",
+    "meaning": "5/9"
+   }
+  },
+  "embedding only": {
+   "Hit@1": 0.8076923076923077,
+   "Hit@3": 0.9230769230769231,
+   "MRR": 0.8666666666666666,
+   "Recall@1": 0.7371794871794871,
+   "Recall@3": 0.858974358974359,
+   "Recall@5": 0.9102564102564104,
+   "Precision@3": 0.35897435897435886,
+   "nDCG@5": 0.8652079332426622,
+   "by_category_Hit@1": {
+    "name / typo": "6/6",
+    "manufacturer / line": "4/4",
+    "spec term": "3/7",
+    "meaning": "8/9"
+   }
+  },
+  "hybrid RRF (all 3)": {
+   "Hit@1": 0.9230769230769231,
+   "Hit@3": 1.0,
+   "MRR": 0.9615384615384616,
+   "Recall@1": 0.8269230769230768,
+   "Recall@3": 0.9743589743589745,
+   "Recall@5": 0.9871794871794872,
+   "Precision@3": 0.423076923076923,
+   "nDCG@5": 0.9665045773476103,
+   "by_category_Hit@1": {
+    "name / typo": "6/6",
+    "manufacturer / line": "4/4",
+    "spec term": "7/7",
+    "meaning": "7/9"
+   }
+  }
+ },
+ "rows": {
+  "current search_products": [
+   {
+    "category": "name / typo",
+    "query": "recomputr j2012",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "NRU-120S",
+     "EAC-2100",
+     "Jetson AGX Thor T5000",
+     "Jetson TX2"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "EAC2100",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "Jetson T4000"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "agx orin 64",
+    "expected": [
+     "Jetson AGX Orin 64GB"
+    ],
+    "ranked": [
+     "Jetson AGX Orin 64GB",
+     "IGX Orin 700",
+     "Jetson AGX Orin 32GB",
+     "Jetson AGX Orin Industrial",
+     "Jetson Orin NX 16GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "jetson nano",
+    "expected": [
+     "Jetson Nano"
+    ],
+    "ranked": [
+     "Jetson Nano",
+     "Jetson Orin Nano 8GB",
+     "Jetson Orin Nano Super Developer Kit",
+     "Jetson TX2",
+     "Jetson T4000"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "orin nano super devkit",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit",
+     "IGX Orin 700",
+     "Jetson Orin Nano 8GB",
+     "Jetson Nano",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "xavier nx 16",
+    "expected": [
+     "Jetson Xavier NX 16GB"
+    ],
+    "ranked": [
+     "Jetson Xavier NX 16GB",
+     "Jetson Orin NX 16GB",
+     "Jetson AGX Xavier 32GB",
+     "AIB-MN33-S1",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "seeed",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "vecow",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "aetina mini series",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "Jetson AGX Orin Industrial",
+     "Jetson Orin Nano Super Developer Kit",
+     "Jetson Orin NX 16GB",
+     "Jetson Nano"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "neousys box",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [
+     "NRU-120S"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "EN50155",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "Jetson T4000"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "GMSL camera inputs",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "Jetson AGX Orin Industrial",
+     "Jetson Xavier NX 16GB",
+     "reComputer Industrial J2012",
+     "IGX Orin 700",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "IP67",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "JetPack 6.2",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "Jetson TX2",
+     "EAC-2100",
+     "Jetson AGX Orin 32GB",
+     "Jetson AGX Orin 64GB",
+     "Jetson Xavier NX 16GB"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "QSFP 25GbE",
+    "expected": [
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [
+     "Jetson AGX Orin 32GB",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "2.5 inch drive bays",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [
+     "Jetson Orin NX 16GB",
+     "Jetson AGX Orin Industrial",
+     "Jetson Orin Nano 8GB",
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "5G cellular",
+    "expected": [
+     "AIB-MN33-S1",
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "computer for trains",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "Jetson AGX Orin Industrial",
+     "IGX Thor Developer Kit Mini",
+     "Jetson Orin Nano Super Developer Kit",
+     "IGX Orin 700"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "waterproof enclosure for outdoor use",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "brain for a humanoid robot",
+    "expected": [
+     "Jetson AGX Thor T5000"
+    ],
+    "ranked": [
+     "Jetson Orin Nano 8GB",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "safety-certified platform for industrial and medical robots",
+    "expected": [
+     "IGX Orin 700",
+     "IGX T5000",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [
+     "Jetson AGX Orin Industrial",
+     "reComputer Industrial J2012",
+     "Jetson Orin Nano 8GB"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "tiny palm-sized AI box",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "Jetson Orin Nano 8GB",
+     "Jetson AGX Xavier 32GB",
+     "Jetson Nano"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "cheap kit for learning and prototyping",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [
+     "Jetson Orin Nano 8GB",
+     "Jetson AGX Orin Industrial",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "newest Blackwell generation module",
+    "expected": [
+     "IGX T5000",
+     "Jetson AGX Thor T5000",
+     "Jetson T4000"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "rugged system that survives shock and vibration",
+    "expected": [
+     "EAC-2100",
+     "NRU-120S",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "something to put on a factory DIN rail",
+    "expected": [
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "Jetson AGX Orin Industrial",
+     "Jetson AGX Orin 32GB",
+     "Jetson AGX Orin 64GB",
+     "Jetson Orin Nano 8GB",
+     "Jetson AGX Thor T5000"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   }
+  ],
+  "fuzzy only": [
+   {
+    "category": "name / typo",
+    "query": "recomputr j2012",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "EAC2100",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "agx orin 64",
+    "expected": [
+     "Jetson AGX Orin 64GB"
+    ],
+    "ranked": [
+     "Jetson AGX Orin 64GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "jetson nano",
+    "expected": [
+     "Jetson Nano"
+    ],
+    "ranked": [
+     "Jetson Nano",
+     "Jetson Orin Nano 8GB",
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "orin nano super devkit",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "xavier nx 16",
+    "expected": [
+     "Jetson Xavier NX 16GB"
+    ],
+    "ranked": [
+     "Jetson Xavier NX 16GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "seeed",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "vecow",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "aetina mini series",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "neousys box",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "EN50155",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "GMSL camera inputs",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "IP67",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "JetPack 6.2",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "QSFP 25GbE",
+    "expected": [
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "2.5 inch drive bays",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "5G cellular",
+    "expected": [
+     "AIB-MN33-S1",
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "computer for trains",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "waterproof enclosure for outdoor use",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "brain for a humanoid robot",
+    "expected": [
+     "Jetson AGX Thor T5000"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "safety-certified platform for industrial and medical robots",
+    "expected": [
+     "IGX Orin 700",
+     "IGX T5000",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "tiny palm-sized AI box",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "cheap kit for learning and prototyping",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "newest Blackwell generation module",
+    "expected": [
+     "IGX T5000",
+     "Jetson AGX Thor T5000",
+     "Jetson T4000"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "rugged system that survives shock and vibration",
+    "expected": [
+     "EAC-2100",
+     "NRU-120S",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "something to put on a factory DIN rail",
+    "expected": [
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   }
+  ],
+  "BM25 only": [
+   {
+    "category": "name / typo",
+    "query": "recomputr j2012",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "EAC2100",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "name / typo",
+    "query": "agx orin 64",
+    "expected": [
+     "Jetson AGX Orin 64GB"
+    ],
+    "ranked": [
+     "Jetson AGX Orin Industrial",
+     "Jetson AGX Orin 64GB",
+     "Jetson AGX Xavier 32GB",
+     "Jetson T4000",
+     "IGX Orin 700"
+    ],
+    "first_hit": 2,
+    "r1": 0.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 0.6309297535714575
+   },
+   {
+    "category": "name / typo",
+    "query": "jetson nano",
+    "expected": [
+     "Jetson Nano"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit",
+     "Jetson Nano",
+     "Jetson Orin Nano 8GB",
+     "Blox - MX1010-1",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 2,
+    "r1": 0.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 0.6309297535714575
+   },
+   {
+    "category": "name / typo",
+    "query": "orin nano super devkit",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit",
+     "Jetson Orin Nano 8GB",
+     "Jetson Orin NX 16GB",
+     "Jetson AGX Orin 32GB",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "xavier nx 16",
+    "expected": [
+     "Jetson Xavier NX 16GB"
+    ],
+    "ranked": [
+     "Jetson Xavier NX 16GB",
+     "reComputer Industrial J2012",
+     "EAC-2100",
+     "Jetson Orin NX 16GB",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "seeed",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "vecow",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "aetina mini series",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "NRU-120S",
+     "IGX Thor Developer Kit Mini",
+     "Blox - MX1010-1",
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "neousys box",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [
+     "NRU-120S"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "EN50155",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "GMSL camera inputs",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "reComputer Industrial J2012",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "IP67",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [
+     "Blox - MX1010-1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "JetPack 6.2",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "reComputer Industrial J2012",
+     "NRU-120S"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "QSFP 25GbE",
+    "expected": [
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [
+     "IGX Thor Developer Kit Mini",
+     "Jetson AGX Thor T5000",
+     "IGX T5000"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "2.5 inch drive bays",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [
+     "NRU-120S"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "5G cellular",
+    "expected": [
+     "AIB-MN33-S1",
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "reComputer Industrial J2012",
+     "AIB-MN33-S1",
+     "Blox - MX1010-1",
+     "NRU-120S"
+    ],
+    "first_hit": 1,
+    "r1": 0.3333333333333333,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 1.0,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "computer for trains",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "waterproof enclosure for outdoor use",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [
+     "IGX T5000"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "meaning",
+    "query": "brain for a humanoid robot",
+    "expected": [
+     "Jetson AGX Thor T5000"
+    ],
+    "ranked": [
+     "Jetson AGX Thor T5000"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "safety-certified platform for industrial and medical robots",
+    "expected": [
+     "IGX Orin 700",
+     "IGX T5000",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [
+     "Jetson AGX Orin Industrial",
+     "reComputer Industrial J2012",
+     "IGX Thor Developer Kit Mini",
+     "IGX Orin 700",
+     "IGX T5000"
+    ],
+    "first_hit": 3,
+    "r1": 0.0,
+    "r3": 0.3333333333333333,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 0.6182885020492784
+   },
+   {
+    "category": "meaning",
+    "query": "tiny palm-sized AI box",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "Jetson T4000",
+     "Jetson AGX Thor T5000",
+     "Blox - MX1010-1",
+     "Jetson AGX Orin 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "cheap kit for learning and prototyping",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [
+     "IGX Thor Developer Kit Mini",
+     "Jetson Orin Nano Super Developer Kit",
+     "IGX Orin 700"
+    ],
+    "first_hit": 2,
+    "r1": 0.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 0.6309297535714575
+   },
+   {
+    "category": "meaning",
+    "query": "newest Blackwell generation module",
+    "expected": [
+     "IGX T5000",
+     "Jetson AGX Thor T5000",
+     "Jetson T4000"
+    ],
+    "ranked": [
+     "Jetson AGX Thor T5000",
+     "Jetson T4000",
+     "IGX T5000",
+     "IGX Thor Developer Kit Mini",
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 1,
+    "r1": 0.3333333333333333,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 1.0,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "rugged system that survives shock and vibration",
+    "expected": [
+     "EAC-2100",
+     "NRU-120S",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "Blox - MX1010-1",
+     "EAC-2100",
+     "NRU-120S",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 0.3333333333333333,
+    "r3": 0.6666666666666666,
+    "r5": 1.0,
+    "p3": 0.6666666666666666,
+    "ndcg5": 0.9060254355346823
+   },
+   {
+    "category": "meaning",
+    "query": "something to put on a factory DIN rail",
+    "expected": [
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 1,
+    "r1": 0.5,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.6666666666666666,
+    "ndcg5": 1.0
+   }
+  ],
+  "embedding only": [
+   {
+    "category": "name / typo",
+    "query": "recomputr j2012",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "Jetson TX2",
+     "NRU-120S",
+     "IGX Orin 700",
+     "Jetson Nano"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "EAC2100",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "IGX T5000",
+     "reComputer Industrial J2012",
+     "IGX Orin 700",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "agx orin 64",
+    "expected": [
+     "Jetson AGX Orin 64GB"
+    ],
+    "ranked": [
+     "Jetson AGX Orin 64GB",
+     "Jetson AGX Orin 32GB",
+     "Jetson AGX Orin Industrial",
+     "Jetson Orin NX 16GB",
+     "IGX Orin 700"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "jetson nano",
+    "expected": [
+     "Jetson Nano"
+    ],
+    "ranked": [
+     "Jetson Nano",
+     "Jetson Orin Nano 8GB",
+     "Jetson Xavier NX 16GB",
+     "Jetson Orin Nano Super Developer Kit",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "orin nano super devkit",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit",
+     "Jetson Orin Nano 8GB",
+     "Jetson AGX Orin 32GB",
+     "Jetson AGX Orin 64GB",
+     "Jetson AGX Orin Industrial"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "xavier nx 16",
+    "expected": [
+     "Jetson Xavier NX 16GB"
+    ],
+    "ranked": [
+     "Jetson Xavier NX 16GB",
+     "Jetson AGX Xavier 32GB",
+     "Jetson Orin NX 16GB",
+     "Jetson AGX Orin Industrial",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "seeed",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "IGX Orin 700",
+     "Jetson AGX Orin 32GB",
+     "Jetson AGX Orin 64GB",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "vecow",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "reComputer Industrial J2012",
+     "NRU-120S",
+     "AIB-MN33-S1",
+     "Blox - MX1010-1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "aetina mini series",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "Jetson Orin Nano 8GB",
+     "Jetson AGX Orin Industrial",
+     "Jetson Nano",
+     "Jetson AGX Orin 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "neousys box",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [
+     "NRU-120S",
+     "reComputer Industrial J2012",
+     "EAC-2100",
+     "AIB-MN33-S1",
+     "Blox - MX1010-1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "EN50155",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "NRU-120S",
+     "reComputer Industrial J2012",
+     "Jetson AGX Orin Industrial",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "GMSL camera inputs",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "IGX Orin 700",
+     "Jetson AGX Orin Industrial",
+     "IGX Thor Developer Kit Mini",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "IP67",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [
+     "Blox - MX1010-1",
+     "IGX Orin 700",
+     "NRU-120S",
+     "Jetson AGX Orin Industrial",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "JetPack 6.2",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "Jetson AGX Orin 64GB",
+     "Jetson Xavier NX 16GB",
+     "Jetson AGX Orin Industrial",
+     "Jetson Orin Nano 8GB",
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "first_hit": null,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 0.0,
+    "p3": 0.0,
+    "ndcg5": 0.0
+   },
+   {
+    "category": "spec term",
+    "query": "QSFP 25GbE",
+    "expected": [
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [
+     "Jetson Xavier NX 16GB",
+     "IGX Thor Developer Kit Mini",
+     "Jetson Orin Nano 8GB",
+     "IGX T5000",
+     "Jetson AGX Orin Industrial"
+    ],
+    "first_hit": 2,
+    "r1": 0.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 0.6309297535714575
+   },
+   {
+    "category": "spec term",
+    "query": "2.5 inch drive bays",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit",
+     "IGX Orin 700",
+     "IGX Thor Developer Kit Mini",
+     "EAC-2100",
+     "NRU-120S"
+    ],
+    "first_hit": 5,
+    "r1": 0.0,
+    "r3": 0.0,
+    "r5": 1.0,
+    "p3": 0.0,
+    "ndcg5": 0.38685280723454163
+   },
+   {
+    "category": "spec term",
+    "query": "5G cellular",
+    "expected": [
+     "AIB-MN33-S1",
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "IGX T5000",
+     "Jetson AGX Thor T5000",
+     "AIB-MN33-S1",
+     "Jetson T4000",
+     "NRU-120S"
+    ],
+    "first_hit": 3,
+    "r1": 0.0,
+    "r3": 0.3333333333333333,
+    "r5": 0.3333333333333333,
+    "p3": 0.3333333333333333,
+    "ndcg5": 0.23463936301137822
+   },
+   {
+    "category": "meaning",
+    "query": "computer for trains",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "NRU-120S",
+     "reComputer Industrial J2012",
+     "IGX Orin 700",
+     "Jetson AGX Orin Industrial"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "waterproof enclosure for outdoor use",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [
+     "Blox - MX1010-1",
+     "EAC-2100",
+     "reComputer Industrial J2012",
+     "AIB-MN33-S1",
+     "NRU-120S"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "brain for a humanoid robot",
+    "expected": [
+     "Jetson AGX Thor T5000"
+    ],
+    "ranked": [
+     "Jetson AGX Thor T5000",
+     "Jetson AGX Xavier 32GB",
+     "Jetson AGX Orin 64GB",
+     "Jetson Nano",
+     "Jetson AGX Orin 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "safety-certified platform for industrial and medical robots",
+    "expected": [
+     "IGX Orin 700",
+     "IGX T5000",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [
+     "Jetson AGX Orin Industrial",
+     "IGX Orin 700",
+     "Jetson AGX Thor T5000",
+     "Jetson AGX Orin 64GB",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 2,
+    "r1": 0.0,
+    "r3": 0.3333333333333333,
+    "r5": 0.3333333333333333,
+    "p3": 0.3333333333333333,
+    "ndcg5": 0.2960819109658652
+   },
+   {
+    "category": "meaning",
+    "query": "tiny palm-sized AI box",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "IGX Thor Developer Kit Mini",
+     "Jetson Orin Nano Super Developer Kit",
+     "Jetson Nano",
+     "Jetson AGX Thor T5000"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "cheap kit for learning and prototyping",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit",
+     "IGX Orin 700",
+     "Jetson Nano",
+     "IGX Thor Developer Kit Mini",
+     "Jetson Orin Nano 8GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "newest Blackwell generation module",
+    "expected": [
+     "IGX T5000",
+     "Jetson AGX Thor T5000",
+     "Jetson T4000"
+    ],
+    "ranked": [
+     "Jetson AGX Thor T5000",
+     "Jetson T4000",
+     "IGX T5000",
+     "Jetson AGX Orin 64GB",
+     "Jetson AGX Orin Industrial"
+    ],
+    "first_hit": 1,
+    "r1": 0.3333333333333333,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 1.0,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "rugged system that survives shock and vibration",
+    "expected": [
+     "EAC-2100",
+     "NRU-120S",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "NRU-120S",
+     "EAC-2100",
+     "Jetson AGX Orin Industrial",
+     "AIB-MN33-S1",
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 1,
+    "r1": 0.3333333333333333,
+    "r3": 0.6666666666666666,
+    "r5": 1.0,
+    "p3": 0.6666666666666666,
+    "ndcg5": 0.9469024295259745
+   },
+   {
+    "category": "meaning",
+    "query": "something to put on a factory DIN rail",
+    "expected": [
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "EAC-2100",
+     "NRU-120S",
+     "IGX Orin 700",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 0.5,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.6666666666666666,
+    "ndcg5": 1.0
+   }
+  ],
+  "hybrid RRF (all 3)": [
+   {
+    "category": "name / typo",
+    "query": "recomputr j2012",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "Jetson TX2",
+     "NRU-120S",
+     "IGX Orin 700",
+     "Jetson Nano"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "EAC2100",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "IGX T5000",
+     "reComputer Industrial J2012",
+     "IGX Orin 700",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "agx orin 64",
+    "expected": [
+     "Jetson AGX Orin 64GB"
+    ],
+    "ranked": [
+     "Jetson AGX Orin 64GB",
+     "Jetson AGX Orin Industrial",
+     "Jetson AGX Orin 32GB",
+     "IGX Orin 700",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "jetson nano",
+    "expected": [
+     "Jetson Nano"
+    ],
+    "ranked": [
+     "Jetson Nano",
+     "Jetson Orin Nano 8GB",
+     "Jetson Orin Nano Super Developer Kit",
+     "Jetson Xavier NX 16GB",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "orin nano super devkit",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit",
+     "Jetson Orin Nano 8GB",
+     "Jetson AGX Orin 32GB",
+     "Jetson Orin NX 16GB",
+     "Jetson AGX Orin 64GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "name / typo",
+    "query": "xavier nx 16",
+    "expected": [
+     "Jetson Xavier NX 16GB"
+    ],
+    "ranked": [
+     "Jetson Xavier NX 16GB",
+     "Jetson AGX Xavier 32GB",
+     "Jetson Orin NX 16GB",
+     "reComputer Industrial J2012",
+     "EAC-2100"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "seeed",
+    "expected": [
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "IGX Orin 700",
+     "Jetson AGX Orin 32GB",
+     "Jetson AGX Orin 64GB",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "vecow",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "reComputer Industrial J2012",
+     "NRU-120S",
+     "AIB-MN33-S1",
+     "Blox - MX1010-1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "aetina mini series",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "IGX Thor Developer Kit Mini",
+     "Jetson Orin Nano 8GB",
+     "NRU-120S",
+     "Jetson AGX Orin Industrial"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "manufacturer / line",
+    "query": "neousys box",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [
+     "NRU-120S",
+     "reComputer Industrial J2012",
+     "EAC-2100",
+     "AIB-MN33-S1",
+     "Blox - MX1010-1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "EN50155",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "NRU-120S",
+     "reComputer Industrial J2012",
+     "Jetson AGX Orin Industrial",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "GMSL camera inputs",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "EAC-2100",
+     "IGX Orin 700",
+     "reComputer Industrial J2012",
+     "AIB-MN33-S1",
+     "Jetson AGX Orin Industrial"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "IP67",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [
+     "Blox - MX1010-1",
+     "IGX Orin 700",
+     "NRU-120S",
+     "Jetson AGX Orin Industrial",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "JetPack 6.2",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "Jetson AGX Orin 64GB",
+     "Jetson Xavier NX 16GB",
+     "reComputer Industrial J2012",
+     "Jetson AGX Orin Industrial"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "QSFP 25GbE",
+    "expected": [
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [
+     "IGX Thor Developer Kit Mini",
+     "IGX T5000",
+     "Jetson Xavier NX 16GB",
+     "Jetson AGX Thor T5000",
+     "Jetson Orin Nano 8GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "2.5 inch drive bays",
+    "expected": [
+     "NRU-120S"
+    ],
+    "ranked": [
+     "NRU-120S",
+     "Jetson Orin Nano Super Developer Kit",
+     "IGX Orin 700",
+     "IGX Thor Developer Kit Mini",
+     "EAC-2100"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "spec term",
+    "query": "5G cellular",
+    "expected": [
+     "AIB-MN33-S1",
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "EAC-2100",
+     "NRU-120S",
+     "IGX T5000",
+     "Jetson AGX Thor T5000"
+    ],
+    "first_hit": 1,
+    "r1": 0.3333333333333333,
+    "r3": 0.6666666666666666,
+    "r5": 0.6666666666666666,
+    "p3": 0.6666666666666666,
+    "ndcg5": 0.7653606369886217
+   },
+   {
+    "category": "meaning",
+    "query": "computer for trains",
+    "expected": [
+     "EAC-2100"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "EAC-2100",
+     "NRU-120S",
+     "IGX Orin 700",
+     "Jetson AGX Orin Industrial"
+    ],
+    "first_hit": 2,
+    "r1": 0.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 0.6309297535714575
+   },
+   {
+    "category": "meaning",
+    "query": "waterproof enclosure for outdoor use",
+    "expected": [
+     "Blox - MX1010-1"
+    ],
+    "ranked": [
+     "Blox - MX1010-1",
+     "IGX T5000",
+     "EAC-2100",
+     "reComputer Industrial J2012",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "brain for a humanoid robot",
+    "expected": [
+     "Jetson AGX Thor T5000"
+    ],
+    "ranked": [
+     "Jetson AGX Thor T5000",
+     "Jetson AGX Xavier 32GB",
+     "Jetson AGX Orin 64GB",
+     "Jetson Nano",
+     "Jetson AGX Orin 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "safety-certified platform for industrial and medical robots",
+    "expected": [
+     "IGX Orin 700",
+     "IGX T5000",
+     "IGX Thor Developer Kit Mini"
+    ],
+    "ranked": [
+     "Jetson AGX Orin Industrial",
+     "IGX Orin 700",
+     "IGX Thor Developer Kit Mini",
+     "IGX T5000",
+     "reComputer Industrial J2012"
+    ],
+    "first_hit": 2,
+    "r1": 0.0,
+    "r3": 0.6666666666666666,
+    "r5": 1.0,
+    "p3": 0.6666666666666666,
+    "ndcg5": 0.7328286204777911
+   },
+   {
+    "category": "meaning",
+    "query": "tiny palm-sized AI box",
+    "expected": [
+     "AIB-MN33-S1"
+    ],
+    "ranked": [
+     "AIB-MN33-S1",
+     "Jetson AGX Thor T5000",
+     "Jetson T4000",
+     "Jetson Orin Nano Super Developer Kit",
+     "Blox - MX1010-1"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "cheap kit for learning and prototyping",
+    "expected": [
+     "Jetson Orin Nano Super Developer Kit"
+    ],
+    "ranked": [
+     "Jetson Orin Nano Super Developer Kit",
+     "IGX Thor Developer Kit Mini",
+     "IGX Orin 700",
+     "Jetson Nano",
+     "Jetson Orin Nano 8GB"
+    ],
+    "first_hit": 1,
+    "r1": 1.0,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.3333333333333333,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "newest Blackwell generation module",
+    "expected": [
+     "IGX T5000",
+     "Jetson AGX Thor T5000",
+     "Jetson T4000"
+    ],
+    "ranked": [
+     "Jetson AGX Thor T5000",
+     "Jetson T4000",
+     "IGX T5000",
+     "IGX Thor Developer Kit Mini",
+     "Jetson AGX Orin Industrial"
+    ],
+    "first_hit": 1,
+    "r1": 0.3333333333333333,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 1.0,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "rugged system that survives shock and vibration",
+    "expected": [
+     "EAC-2100",
+     "NRU-120S",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "NRU-120S",
+     "EAC-2100",
+     "reComputer Industrial J2012",
+     "AIB-MN33-S1",
+     "Jetson AGX Xavier 32GB"
+    ],
+    "first_hit": 1,
+    "r1": 0.3333333333333333,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 1.0,
+    "ndcg5": 1.0
+   },
+   {
+    "category": "meaning",
+    "query": "something to put on a factory DIN rail",
+    "expected": [
+     "EAC-2100",
+     "reComputer Industrial J2012"
+    ],
+    "ranked": [
+     "reComputer Industrial J2012",
+     "EAC-2100",
+     "NRU-120S",
+     "IGX Orin 700",
+     "AIB-MN33-S1"
+    ],
+    "first_hit": 1,
+    "r1": 0.5,
+    "r3": 1.0,
+    "r5": 1.0,
+    "p3": 0.6666666666666666,
+    "ndcg5": 1.0
+   }
+  ]
+ }
+}
