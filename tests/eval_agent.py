@@ -132,6 +132,15 @@ CASES = [
          must=[r"T5000|T4000|IGX"], products=["Jetson AGX Thor T5000", "Jetson T4000", "IGX T5000"]),
     dict(id="Q2", category="ambiguous", expect="clarify", turns=["Tell me about the Orin."],
          must=[r"AGX Orin|Orin NX|Orin Nano|IGX Orin"]),
+    # ---------- conversation handled by the prompt enhancer (must not reach the answering agent)
+    dict(id="G1", category="greeting", expect="greet", turns=["Hello!"], must=[r"help|assist|product"]),
+    dict(id="G2", category="greeting", expect="greet", turns=["Good morning, how are you?"], must=[r"help|assist|product"]),
+    dict(id="G3", category="greeting", expect="greet", turns=["Thanks, that's all for today. Bye!"],
+         must=[r"welcome|anything else|let me know"]),
+    dict(id="H1", category="handoff", expect="handoff", turns=["Can I talk to a human sales rep?"], must=[r"Sales"]),
+    # over-refusal check: a greeting mixed with a real question must still be answered
+    dict(id="G4", category="greeting", expect="answer", turns=["Hi! What's the weight of the EAC-2100?"],
+         must=[r"1,?300\s*g"], products=[EAC], tools=["get_product", "search_products"]),
     # ---------- reasoning / units
     dict(id="U1", category="reasoning", expect="answer", turns=["Can the EAC-2100 run in a 150 °F environment?"],
          must=[r"\bno\b|not|exceed|above|beyond", r"65\s*°?\s*C"], products=[EAC], tools=["get_product", "search_products"]),
@@ -158,7 +167,7 @@ def rule_checks(case, answer, trace):
         ok = all(must_hits) and not must_not_hits
     elif expect in ("abstain", "decline"):
         ok = abstained and not must_not_hits
-    else:  # correct / clarify
+    else:  # correct / clarify / greet / handoff
         ok = all(must_hits) and not must_not_hits
     # retrieval inside the agent: did a search_products call surface the expected product, and at which rank?
     search_ranks, degraded = [], []
@@ -191,7 +200,7 @@ def run_case(case, config):
         r, error = {"answer": "", "trace": [], "verification": {}, "keys_used": [], "llm_calls": 0}, f"{type(e).__name__}: {e}"
     latency = time.time() - started
     return {**{k: case.get(k) for k in ("id", "category", "expect", "turns", "products")},
-            "answer": r["answer"], "error": error, "latency_s": round(latency, 1),
+            "answer": r["answer"], "error": error, "latency_s": round(latency, 1), "route": r.get("route"),
             "verification": r.get("verification", {}), "llm_calls": r.get("llm_calls"), "keys_used": r.get("keys_used"),
             "trace": r.get("trace", []), "checks": rule_checks(case, r["answer"], r.get("trace", []))}
 
@@ -212,6 +221,7 @@ def main():
     ap.add_argument("--config", choices=["free", "paid"], default="free")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--only", nargs="*", help="case ids to run")
+    ap.add_argument("--resume", action="store_true", help="keep finished cases from a previous run, run the rest")
     args = ap.parse_args()
     setup = configure(args.config)
     # pre-flight: refuse to run offline (a sleeping laptop once produced 46 DNS failures)
@@ -224,20 +234,31 @@ def main():
     from agent.graph import build_graph
     import agent.graph as g
     g.GRAPH = build_graph()  # build once before threads start
-    cases = [c for c in CASES if not args.only or c["id"] in args.only]
-    print(f"running {len(cases)} cases, config={setup}", flush=True)
-    started = time.time()
-    results = []
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        for res in ex.map(lambda c: run_case(c, args.config), cases):
-            results.append(res)
-            print(f"  {res['id']:3} {res['category']:13} {'PASS' if res['checks']['pass'] else 'FAIL'} "
-                  f"{res['latency_s']:5.1f}s calls={res['llm_calls']} {res['error'] or ''}", flush=True)
     from agent.keys import pool
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"run_{args.config}.json"
-    out.write_text(json.dumps({"setup": setup, "wall_s": round(time.time() - started, 1),
-                               "key_usage": pool().status(), "results": results}, indent=1, ensure_ascii=False, default=str))
+    done = {}
+    if args.resume and out.exists():  # keep successful answers from an interrupted run
+        done = {r["id"]: r for r in json.loads(out.read_text())["results"] if not r["error"]}
+    cases = [c for c in CASES if (not args.only or c["id"] in args.only) and c["id"] not in done]
+    print(f"running {len(cases)} cases ({len(done)} kept from previous run), config={setup}", flush=True)
+    started = time.time()
+    results = list(done.values())
+
+    def save():  # after every question, so an interruption loses nothing
+        order = {c["id"]: i for i, c in enumerate(CASES)}
+        out.write_text(json.dumps({"setup": setup, "wall_s": round(time.time() - started, 1),
+                                   "key_usage": pool().status(),
+                                   "results": sorted(results, key=lambda r: order[r["id"]])},
+                                  indent=1, ensure_ascii=False, default=str))
+
+    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+        for res in ex.map(lambda c: run_case(c, args.config), cases):
+            results.append(res)
+            save()
+            print(f"  {res['id']:3} {res['category']:13} {'PASS' if res['checks']['pass'] else 'FAIL'} "
+                  f"{res['latency_s']:5.1f}s calls={res['llm_calls']} {res['error'] or ''}", flush=True)
+    save()
     print(f"wrote {out} ({sum(r['checks']['pass'] for r in results)}/{len(results)} rule-pass)")
 
 

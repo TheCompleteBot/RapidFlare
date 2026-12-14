@@ -125,6 +125,40 @@ def test_verifier_gives_up_after_one_retry():
     assert not out["verification"]["passed"] and "messages" not in out  # reported, not looped forever
 
 
+COMPARE = '{"x": [{"value": 1570, "source": "J2012 p.2"}, {"value": 1300, "source": "EAC p.1"}]}'
+
+
+def _cmp_state(answer):
+    return {"messages": [HumanMessage("Which is lighter, the EAC-2100 or the reComputer J2012, and by how much?"),
+                         AIMessage("", tool_calls=[{"name": "compare_products", "args": {}, "id": "1"}]),
+                         ToolMessage(COMPARE, tool_call_id="1"), AIMessage(answer)], "verify_retries": 0}
+
+
+def test_verifier_accepts_derived_difference():
+    out = verify_node(_cmp_state("Lighter by 270 g (1,570 g − 1,300 g) [Vecow_EAC_2100_datasheet.pdf p.1]."))
+    assert out["verification"]["passed"], out
+
+
+def test_verifier_still_rejects_underivable_number():
+    out = verify_node(_cmp_state("Lighter by 275 g [Vecow_EAC_2100_datasheet.pdf p.1]."))
+    assert not out["verification"]["passed"] and "275" in out["verification"]["problems"][0]
+
+
+def test_verifier_catches_unstated_lifecycle_claim():
+    out = verify_node(_state("It is 65 °C [Vecow_EAC_2100_datasheet.pdf p.1]. The Jetson AGX Thor T5000 is not EOL.", TOOL))
+    assert any("states no lifecycle" in p for p in out["verification"]["problems"]), out
+
+
+def test_verifier_catches_contradicted_lifecycle_claim():
+    out = verify_node(_state("It is 65 °C [Vecow_EAC_2100_datasheet.pdf p.1]. The NRU-120S is still in production.", TOOL))
+    assert any("datasheet says EOL" in p for p in out["verification"]["problems"]), out
+
+
+def test_verifier_accepts_true_lifecycle_claim():
+    out = verify_node(_state("It is 65 °C [Vecow_EAC_2100_datasheet.pdf p.1]. The reComputer Industrial J2012 is marked as EOL.", TOOL))
+    assert out["verification"]["passed"], out
+
+
 if __name__ == "__main__":
     passed = failed = 0
     for name, fn in list(globals().items()):

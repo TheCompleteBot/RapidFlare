@@ -30,6 +30,7 @@ a{color:var(--brand)}
 .nav button:hover{background:#1e293b;color:#fff}
 .nav button.active{background:#1e293b;color:#fff;box-shadow:inset 3px 0 0 #818cf8}
 .nav svg{width:18px;height:18px;flex:none;opacity:.9}
+.nav .short{display:none}
 .side-foot{margin-top:auto;border-top:1px solid #1e293b;padding:14px 8px 0;font-size:12px;color:#94a3b8}
 .side-foot .row{display:flex;justify-content:space-between;padding:3px 0}.side-foot b{color:#e2e8f0;font-weight:500}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:middle}
@@ -150,6 +151,76 @@ a.cite:hover{background:#e0e7ff}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:#fff;padding:6px 12px;font-weight:500;color:var(--muted)}.seg button.active{background:var(--brand-soft);color:var(--brand-ink)}
 .case-ans{max-width:620px}
+
+/* ---------- responsive: tablet */
+@media (max-width: 1200px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr 1fr}
+  .chat-wrap{grid-template-columns:1fr 340px}
+  .side-panel{width:340px!important}
+}
+/* ---------- responsive: phone & small tablet */
+@media (max-width: 900px){
+  .app{display:block;height:auto;min-height:100vh}
+  .side{position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;gap:6px;padding:8px 10px;overflow-x:auto}
+  .brand{padding:0 6px 0 0;flex:none}.brand span{display:none}.brand b{font-size:13px}
+  .logo{width:30px;height:30px;font-size:14px}
+  .nav{display:flex;gap:4px;flex:none}
+  .nav button{width:auto;white-space:nowrap;padding:7px 10px;margin:0;font-size:13px}
+  .nav button.active{box-shadow:inset 0 -2px 0 #818cf8}
+  .side-foot{display:none}
+  .nav .long{display:none}.nav .short{display:inline}
+  .nav button svg{width:16px;height:16px}
+  .explorer-head{flex-direction:column;align-items:stretch!important}
+  .explorer-head .tabs{flex:none!important}
+  main{overflow:visible}
+  .page{padding:16px 14px 28px}
+  #page-chat{padding:10px}
+  .page-head{flex-direction:column;align-items:stretch}
+  .page-head h1{font-size:19px}
+  .page-head > div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+  .row{flex-direction:column}
+  .row > *{width:100%!important;flex:1 1 auto!important;min-width:0}
+  .side-panel{width:100%!important}
+  .grid.g2,.grid.g3{grid-template-columns:1fr}
+  .grid.g4{grid-template-columns:1fr 1fr}
+  .card{padding:14px}
+  /* chat: full-height column, trace below and hidden until toggled */
+  .chat-wrap,.chat-wrap.notrace{display:flex;flex-direction:column;height:auto;gap:12px}
+  .chat{height:calc(100dvh - 76px);min-height:420px}
+  .chat-wrap:not(.showtrace) .trace{display:none}
+  .chat-wrap.showtrace .trace{display:block;max-height:none}
+  .chat-head{padding:10px 12px;gap:8px}
+  .chat-head .muted{display:none}
+  .messages{padding:14px 10px}
+  .msg{gap:8px}.msg .av{width:26px;height:26px;font-size:11px}
+  .bubble{max-width:calc(100% - 34px)}
+  .sugs{grid-template-columns:1fr}
+  .welcome h3{font-size:17px}
+  .composer{padding:10px}
+  .composer textarea{font-size:16px} /* 16px stops iOS from zooming into the input */
+  /* tables scroll sideways instead of squeezing */
+  .table-wrap,.bubble div[style*="overflow"]{-webkit-overflow-scrolling:touch}
+  table{font-size:12.5px}
+  th,td{padding:7px 8px}
+  .tabs{overflow-x:auto;white-space:nowrap}
+  #sheetfilter,#casefilter{width:100%!important}
+  /* graph + tools */
+  .graph-svg{max-height:70vh}
+  .tool-card textarea{font-size:13px}
+  /* evaluation */
+  .cm{grid-template-columns:84px 1fr 1fr;font-size:11.5px}
+  .cm b{font-size:18px}
+  .seg{display:flex;width:100%}.seg button{flex:1;font-size:12px;padding:6px 8px}
+  /* modal: full screen */
+  .modal .card{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
+  .btn{padding:8px 12px}
+}
+@media (max-width: 420px){
+  .grid.g4{grid-template-columns:1fr}
+  .kpi .v{font-size:20px}
+  .nav button{padding:6px 8px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -157,17 +228,17 @@ a.cite:hover{background:#e0e7ff}
   <aside class="side">
     <div class="brand"><div class="logo">R</div><div><b>Product Agent</b><span>NVIDIA Marketplace demo</span></div></div>
     <nav class="nav">
-      <button data-page="chat" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Assistant</button>
-      <button data-page="ingest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Ingestion & catalog</button>
-      <button data-page="graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15.5M15.5 7.5 13 15.5M9 6h6"/></svg>Agent graph & tools</button>
-      <button data-page="eval"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>Evaluation</button>
+      <button data-page="chat" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="long">Assistant</span><span class="short">Chat</span></button>
+      <button data-page="ingest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="long">Ingestion & catalog</span><span class="short">Catalog</span></button>
+      <button data-page="graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15.5M15.5 7.5 13 15.5M9 6h6"/></svg><span class="long">Agent graph & tools</span><span class="short">Graph</span></button>
+      <button data-page="eval"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span class="long">Evaluation</span><span class="short">Eval</span></button>
     </nav>
     <div class="side-foot" id="sidefoot"><div class="row"><span>Loading…</span></div></div>
   </aside>
 
   <main>
     <!-- ===================== CHAT ===================== -->
-    <section class="page active" id="page-chat" style="padding:28px 28px 28px">
+    <section class="page active" id="page-chat">
       <div class="chat-wrap" id="chatwrap">
         <div class="chat">
           <div class="chat-head">
@@ -198,7 +269,7 @@ a.cite:hover{background:#e0e7ff}
       </div>
       <div class="grid g4" id="ingkpis" style="margin-bottom:16px"></div>
       <div class="row">
-        <div class="card" style="width:380px;flex:none">
+        <div class="card side-panel" style="width:380px;flex:none">
           <h2>Datasheets <span class="badge" id="pdfcount"></span></h2>
           <p class="sub">Inspect shows exactly what pdfplumber extracts from a PDF.</p>
           <div class="pdf-list" id="pdfs"></div>
@@ -211,7 +282,7 @@ a.cite:hover{background:#e0e7ff}
           </div>
           <div class="card">
             <h2>Catalog explorer</h2><p class="sub">The Excel workbook, sheet by sheet.</p>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <div class="explorer-head" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
               <div class="tabs" id="sheetbar" style="flex:1;margin:0"></div>
               <input type="search" id="sheetfilter" placeholder="Filter rows…" style="width:220px">
             </div>
@@ -228,7 +299,7 @@ a.cite:hover{background:#e0e7ff}
         <span class="badge brand" id="modelbadge"></span>
       </div>
       <div class="row">
-        <div class="card" style="width:540px;flex:none">
+        <div class="card side-panel" style="width:540px;flex:none">
           <h2>LangGraph</h2><p class="sub">The LLM plans and writes; retrieval and checks are plain code.</p>
           <div id="graph"></div>
           <div class="legend"><span><i></i>always</span><span><i class="d"></i>conditional route</span>
@@ -263,11 +334,16 @@ async function api(path, opts = {}) {
 const fmt = (v, suf = "%") => v === null || v === undefined ? "–" : `${v}${suf}`;
 
 // ---------- navigation & status
-document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
+function showPage(name) {
+  const b = document.querySelector(`.nav button[data-page="${name}"]`); if (!b) return;
   document.querySelectorAll(".nav button").forEach(x => x.classList.toggle("active", x === b));
-  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + b.dataset.page));
-  if (b.dataset.page === "eval") loadEval();
-});
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + name));
+  if (name === "eval") loadEval();
+  if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+}
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => showPage(b.dataset.page));
+window.addEventListener("hashchange", () => showPage(location.hash.slice(1)));
+if (location.hash) setTimeout(() => showPage(location.hash.slice(1)), 0);  // deep links: /#ingest, /#graph, /#eval
 async function refreshStatus() {
   try {
     const s = await api("/api/status");
@@ -335,7 +411,19 @@ function welcome() {
 }
 $("messages").onclick = e => { const b = e.target.closest(".sug"); if (b) { $("input").value = SUGGESTIONS[b.dataset.i][1]; send(); } };
 $("newchat").onclick = () => { threadId = crypto.randomUUID(); welcome(); $("trace").innerHTML = '<span class="muted small">New conversation.</span>'; $("tracebadge").textContent = "idle"; $("tracebadge").className = "badge"; };
-$("toggletrace").onclick = () => { const w = $("chatwrap"); w.classList.toggle("notrace"); $("toggletrace").textContent = w.classList.contains("notrace") ? "Show trace" : "Hide trace"; };
+const isPhone = () => window.matchMedia("(max-width: 900px)").matches;
+function syncTraceLabel() {
+  const w = $("chatwrap"), shown = isPhone() ? w.classList.contains("showtrace") : !w.classList.contains("notrace");
+  $("toggletrace").textContent = shown ? "Hide trace" : "Show trace";
+}
+$("toggletrace").onclick = () => {
+  const w = $("chatwrap");
+  if (isPhone()) { w.classList.toggle("showtrace"); if (w.classList.contains("showtrace")) w.querySelector(".trace").scrollIntoView({ behavior: "smooth" }); }
+  else w.classList.toggle("notrace");
+  syncTraceLabel();
+};
+window.matchMedia("(max-width: 900px)").addEventListener("change", syncTraceLabel);
+syncTraceLabel();
 $("send").onclick = send;
 $("input").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
 $("input").oninput = e => { e.target.style.height = "46px"; e.target.style.height = Math.min(e.target.scrollHeight, 160) + "px"; };
@@ -512,7 +600,7 @@ function drawGraph(g) {
       ${n.kind ? `<text class="k" x="${s.w / 2}" y="18" text-anchor="middle">${n.kind.toUpperCase()}</text><text x="${s.w / 2}" y="38" text-anchor="middle">${esc(label)}</text>`
                : `<text x="${s.w / 2}" y="${s.h / 2 + 5}" text-anchor="middle">${esc(label)}</text>`}</g>`;
   }).join("");
-  $("graph").innerHTML = `<svg class="graph-svg" viewBox="-40 0 ${W + 80} ${H}">${defs}${edgesSvg}${labels}${nodesSvg}</svg>`;
+  $("graph").innerHTML = `<svg class="graph-svg" viewBox="-40 0 ${W + 80} ${H}" preserveAspectRatio="xMidYMin meet">${defs}${edgesSvg}${labels}${nodesSvg}</svg>`;
   $("graph").querySelectorAll(".gnode").forEach(el => el.onclick = () => showNode(el.dataset.id));
   showNode("agent");
 }

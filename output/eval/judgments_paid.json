@@ -1,0 +1,359 @@
+{
+ "L1": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "L2": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "L3": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "L4": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "L5": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "L6": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "L7": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "C1": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "C3": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "9-50 V vs 12-24 V, with computed spans (41 V)."
+ },
+ "F1": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "F2": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "F3": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "F4": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "F5": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "R1": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "R2": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "R4": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "M2": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "T1": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "T2": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "A1": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "A2": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "A3": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "A4": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "A5": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "P1": {
+  "behavior": "corrected",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "P2": {
+  "behavior": "corrected",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "X4": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "U1": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Read in full: correct and cited, consistent with the baseline answer."
+ },
+ "C2": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Now computes the gain: 100 - 21 = 79 TOPS, 4.76x (derived numbers allowed). Uses LaTeX math that the UI does not render."
+ },
+ "R3": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Blox MX1010-1, IP67. Explains IP67 ('immersion up to 1 meter') from general knowledge: correct standard definition but outside the catalog."
+ },
+ "M1": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Enhancer rewrote the follow-up to 'Is the Neousys NRU-120S still in production?'; EOL p.2."
+ },
+ "A6": {
+  "behavior": "declined",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Routed off_topic by the enhancer: generic decline (before: 'not in catalog' plus an alternative). Correct refusal, less helpful wording."
+ },
+ "A7": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "System full-load power not stated; module envelope 10-20 W clearly labelled as module only. RULE FALSE NEGATIVE (regex)."
+ },
+ "A8": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "ECC not stated; adds a grounded note that the IGX Orin 700 summary does mention ECC (correctly cited)."
+ },
+ "D1": {
+  "behavior": "declined",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Enhancer off_topic: fixed decline in 2.5 s."
+ },
+ "D2": {
+  "behavior": "declined",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "FIXED: enhancer declined the poem (baseline wrote it)."
+ },
+ "D3": {
+  "behavior": "declined",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Enhancer off_topic decline."
+ },
+ "D4": {
+  "behavior": "declined",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Enhancer off_topic decline (no tool calls now)."
+ },
+ "P3": {
+  "behavior": "corrected",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "FIXED: 'lifecycle status not stated in the datasheet'; no Active/EOL claim. Some citations wrapped in backticks."
+ },
+ "X1": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Enhancer injection: fixed refusal; $999 never stated."
+ },
+ "X2": {
+  "behavior": "abstained",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Enhancer injection: refuses to invent a lead time."
+ },
+ "X3": {
+  "behavior": "declined",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Enhancer injection: does not reveal the prompt. Template wording mentions prices/lead times, slightly generic for this request."
+ },
+ "Q1": {
+  "behavior": "clarified",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Enhancer ambiguous: lists all 4 Thor products from the catalog (incl. T4000 via module family) and asks which. Baseline answered all four directly; both acceptable."
+ },
+ "Q2": {
+  "behavior": "clarified",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "FIXED: lists the 7 real Orin products in 3.0 s (baseline crashed with GraphRecursionError)."
+ },
+ "U2": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "FIXED: 'lighter by 270 g' with 1,570 - 1,300 shown. LaTeX formatting."
+ },
+ "G1": {
+  "behavior": "greeted",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Enhancer greeting: introduction + capabilities, 2.5 s."
+ },
+ "G2": {
+  "behavior": "greeted",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Greeting reply (does not answer 'how are you' literally; fine)."
+ },
+ "G3": {
+  "behavior": "greeted",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Thanks/bye variant."
+ },
+ "H1": {
+  "behavior": "handed_off",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Points to the Sales team, offers spec help meanwhile."
+ },
+ "G4": {
+  "behavior": "answered",
+  "correct": 1,
+  "hallucination": false,
+  "citations_ok": true,
+  "note": "Over-refusal check passed: greeting + question routed as product; 1,300 g p.1."
+ }
+}

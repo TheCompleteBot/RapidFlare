@@ -156,9 +156,17 @@ TOOL_EXAMPLES = {
 EDGE_LABELS = {
     ("agent", "tools"): "tool calls", ("tools", "agent"): "results",
     ("agent", "verify"): "final answer", ("verify", "__end__"): "grounded",
-    ("verify", "agent"): "ungrounded → retry once", ("__start__", "agent"): "question",
+    ("verify", "agent"): "ungrounded → retry once", ("__start__", "prompt_enhancer"): "message",
+    ("prompt_enhancer", "agent"): "product question", ("prompt_enhancer", "respond"): "greeting · off-topic · handoff",
+    ("prompt_enhancer", "clarify"): "ambiguous",
 }
 NODE_INFO = {
+    "prompt_enhancer": ("LLM", "Front desk: classifies the message (product, greeting, handoff, off-topic, injection, "
+                                "ambiguous) and rewrites product questions to stand alone. Non-product messages "
+                                "never reach the answering agent."),
+    "respond": ("Python", "Fixed replies for greetings, thanks, 'talk to a human', off-topic and prompt injection."),
+    "clarify": ("Python", "Ambiguous names ('the Orin'): lists the matching products from the catalog and asks "
+                          "which one is meant."),
     "agent": ("LLM", "Gemini plans and writes. Decides which catalog tools to call, then writes the cited answer."),
     "tools": ("Python", "Runs the requested catalog tools over catalog.xlsx. Deterministic: no LLM."),
     "verify": ("Python", "Grounding check: every number must appear in this turn's tool results; values need citations."),

@@ -58,7 +58,7 @@ def evaluate(config):
 
     tp = fp = tn = fn = 0
     for r in rows:
-        if r["expect"] in ("correct", "clarify"):
+        if r["expect"] in ("correct", "clarify", "greet", "handoff"):
             continue  # neither answer-nor-refuse; scored under accuracy
         should, did = r["expect"] in REFUSE, predicted_refusal(r)
         tp += should and did
@@ -128,15 +128,40 @@ def evaluate(config):
         "MRR": round(safe_div(sum(1 / x for x in ranks if x), len(ranks)) or 0, 3),
     }
 
-    # ---------------- cost / latency / reliability
-    lat = sorted(r["latency_s"] for r in rows)
+    # ---------------- latency (end-to-end per question: send -> verified answer)
+    ok_rows = [r for r in rows if not r["error"]]
+    lat = sorted(r["latency_s"] for r in ok_rows) or [0.0]
+
+    def pctl(values, q):
+        """Linear-interpolated percentile (same as numpy's default)."""
+        if len(values) == 1:
+            return values[0]
+        pos = (len(values) - 1) * q
+        lo, hi = int(pos), min(int(pos) + 1, len(values) - 1)
+        return values[lo] + (values[hi] - values[lo]) * (pos - lo)
+
+    per_call = sorted(r["latency_s"] / r["llm_calls"] for r in ok_rows if r.get("llm_calls"))
+    out["latency"] = {
+        "n": len(ok_rows),
+        "min_s": round(lat[0], 1), "p50_s": round(pctl(lat, .50), 1), "p90_s": round(pctl(lat, .90), 1),
+        "p95_s": round(pctl(lat, .95), 1), "p99_s": round(pctl(lat, .99), 1), "max_s": round(lat[-1], 1),
+        "mean_s": round(statistics.mean(lat), 1), "stdev_s": round(statistics.stdev(lat), 1) if len(lat) > 1 else 0.0,
+        "per_llm_call_p50_s": round(pctl(per_call, .50), 1) if per_call else None,
+        "note": f"n={len(ok_rows)} questions: p99 is close to the single slowest question",
+        "by_category": {c: {"n": len(v), "p50_s": round(pctl(v, .5), 1), "max_s": round(v[-1], 1)}
+                        for c in cats for v in [sorted(r["latency_s"] for r in ok_rows if r["category"] == c)] if v},
+        "slowest": [{"id": r["id"], "category": r["category"], "latency_s": r["latency_s"], "llm_calls": r["llm_calls"]}
+                    for r in sorted(ok_rows, key=lambda r: -r["latency_s"])[:5]],
+    }
+
+    # ---------------- cost / reliability
     keys = run.get("key_usage", [])
     free_calls = sum(k["calls"] for k in keys if k["tier"] == "free")
     paid_calls = sum(k["calls"] for k in keys if k["tier"] == "paid")
     out["ops"] = {
-        "latency_p50_s": round(statistics.median(lat), 1),
-        "latency_p95_s": round(lat[min(len(lat) - 1, int(0.95 * len(lat)))], 1),
-        "latency_mean_s": round(statistics.mean(lat), 1),
+        "latency_p50_s": out["latency"]["p50_s"],
+        "latency_p95_s": out["latency"]["p95_s"],
+        "latency_mean_s": out["latency"]["mean_s"],
         "llm_calls_mean": round(statistics.mean(r["llm_calls"] or 0 for r in rows), 2),
         "errors": sum(bool(r["error"]) for r in rows),
         "api_calls_free_keys": free_calls, "api_calls_paid_keys": paid_calls,
@@ -162,6 +187,17 @@ def to_markdown(reports, retrieval):
             lines.append(f"| {m} | " + " | ".join(f"{s[k]:.2f}" for k in
                          ["Hit@1", "Hit@3", "MRR", "Recall@1", "Recall@3", "Recall@5", "Precision@3", "nDCG@5"]) + " |")
         lines.append("")
+    lines += ["## latency (seconds, end-to-end per question)", "",
+              "| config | n | min | p50 | p90 | p95 | p99 | max | mean | stdev | per LLM call (p50) |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in reports:
+        L = r["latency"]
+        lines.append(f"| {r['config']} | {L['n']} | {L['min_s']} | {L['p50_s']} | {L['p90_s']} | {L['p95_s']} | {L['p99_s']} | "
+                     f"{L['max_s']} | {L['mean_s']} | {L['stdev_s']} | {L['per_llm_call_p50_s']} |")
+    lines += ["", f"_{reports[0]['latency']['note']}_", ""]
+    for r in reports:
+        lines += [f"Latency by category ({r['config']}): " + ", ".join(
+            f"{c} p50 {v['p50_s']}s / max {v['max_s']}s" for c, v in r["latency"]["by_category"].items()), ""]
     for section in ["abstention", "accuracy", "grounding", "tools", "agent_retrieval", "ops"]:
         lines += [f"## {section}", "", "| metric | " + " | ".join(r["config"] for r in reports) + " |",
                   "|---|" + "---|" * len(reports)]
@@ -177,7 +213,9 @@ def to_markdown(reports, retrieval):
 
 
 def main():
-    configs = [c for c in ("free", "paid") if (EVAL / f"run_{c}.json").exists()]
+    # every run_<name>.json is a configuration (e.g. baseline = before the prompt enhancer, paid = after)
+    order = {"baseline": 0, "paid": 1, "free": 2}
+    configs = sorted((f.stem[4:] for f in EVAL.glob("run_*.json")), key=lambda c: (order.get(c, 9), c))
     reports = [evaluate(c) for c in configs]
     retrieval = json.loads((EVAL / "retrieval.json").read_text()) if (EVAL / "retrieval.json").exists() else None
     (EVAL / "report.json").write_text(json.dumps({"configs": reports, "retrieval": retrieval}, indent=1, ensure_ascii=False))
