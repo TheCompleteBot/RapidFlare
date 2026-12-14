@@ -1,0 +1,266 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="workflow" name="Workflow">
+    <mxGraphModel dx="3457" dy="3007" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1020" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-2" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="255" width="1660" y="-90" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="Moik_t-8Lk-4ti_7IPAe-2" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=14;fillColor=#f3faf3;strokeColor=#b7d9b5;" value="&lt;b&gt;① INGESTION PIPELINE&lt;/b&gt; · offline · Python · &lt;b&gt;no LLM&lt;/b&gt;" vertex="1">
+          <mxGeometry height="255" width="1660" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="Moik_t-8Lk-4ti_7IPAe-2" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;20 datasheet PDFs&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;modules · dev kits · partner systems&lt;/font&gt;&lt;br&gt;&lt;font face=&#39;Courier New&#39; style=&#39;font-size:10px&#39; color=&#39;#555555&#39;&gt;datasheets/&lt;/font&gt;" vertex="1">
+          <mxGeometry height="135" width="230" x="40" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="Moik_t-8Lk-4ti_7IPAe-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Extractor&lt;/b&gt;&lt;div&gt;&lt;b&gt;·&lt;font style=&quot;font-size: 10px;&quot;&gt;layout&lt;/font&gt; &lt;font style=&quot;font-size: 10px;&quot;&gt;detection&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#444444&quot;&gt;title = largest font&lt;br&gt;summary = text above table&lt;br&gt;tables = ruling lines&lt;br&gt;header = bold row · page kept per row&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10px;&quot; color=&quot;#555555&quot;&gt;pipeline/extract.py&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="230" x="310" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="Moik_t-8Lk-4ti_7IPAe-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Parser&amp;nbsp;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#444444&quot;&gt;15–60 W → min / max&lt;br&gt;2,048 → 2048 · Yes/No → bool&lt;br&gt;else text, kept verbatim&lt;br&gt;one shape + unit per column&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10px;&quot; color=&quot;#555555&quot;&gt;pipeline/parse.py&lt;/font&gt;" vertex="1">
+          <mxGeometry height="165" width="230" x="580" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="Moik_t-8Lk-4ti_7IPAe-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Summary-line facts&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;regex: price · IP rating · max W&lt;br&gt;lifecycle year · part no. · FP16&lt;br&gt;table value always wins&lt;/font&gt;&lt;br&gt;&lt;font face=&#39;Courier New&#39; style=&#39;font-size:10px&#39; color=&#39;#555555&#39;&gt;pipeline/config.py&lt;/font&gt;" vertex="1">
+          <mxGeometry height="165" width="230" x="850" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="Moik_t-8Lk-4ti_7IPAe-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;&amp;nbsp;Family Detection&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#444444&quot;&gt;① Device Type in the PDF&lt;br&gt;② spec-set similarity ≥ 0.5&lt;br&gt;③ default Systems (+ REVIEW)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10px;&quot; color=&quot;#555555&quot;&gt;pipeline/catalog.py&lt;/font&gt;" vertex="1">
+          <mxGeometry height="165" width="230" x="1120" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="Moik_t-8Lk-4ti_7IPAe-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;&amp;nbsp;Excel_Generator + checks&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#444444&quot;&gt;every value: file + page&lt;br&gt;check: table text fully captured&lt;br&gt;check: values land in family sheet&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size: 10px;&quot; color=&quot;#555555&quot;&gt;pipeline/excel.py&lt;/font&gt;" vertex="1">
+          <mxGeometry height="165" width="230" x="1390" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-2" source="c5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#555555;" target="c6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-2" source="c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#555555;" target="c7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-2" source="c7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#555555;" target="c8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-2" source="c8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#555555;" target="c9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-2" source="c9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#555555;" target="c10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-1" parent="Moik_t-8Lk-4ti_7IPAe-2" style="dashed=0;outlineConnect=0;html=1;align=center;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;shape=mxgraph.webicons.adobe_pdf;fillColor=#F40C0C;gradientColor=#610603;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="60" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-7" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="user" vertex="1">
+          <mxGeometry height="165" width="90" x="-650" y="258.24" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-19" edge="1" parent="1" source="Moik_t-8Lk-4ti_7IPAe-8" style="edgeStyle=none;curved=0;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.995;exitY=0.63;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="c2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-240" y="37.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-28" connectable="0" parent="Moik_t-8Lk-4ti_7IPAe-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontSize=20;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Ingest" vertex="1">
+          <mxGeometry relative="1" x="0.2392" y="3" as="geometry">
+            <mxPoint x="47" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-8" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;kubernetesLabel=1;prIcon=api;labelPerimeter=1;fontStyle=1;" value="&lt;font&gt;FastAPI Backend&lt;/font&gt;" vertex="1">
+          <mxGeometry height="115" width="119.8" x="-360" y="275.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-18" edge="1" parent="1" source="Moik_t-8Lk-4ti_7IPAe-8" style="edgeStyle=none;curved=0;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.995;exitY=0.63;exitDx=0;exitDy=0;exitPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="c3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-240.8" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-29" connectable="0" parent="Moik_t-8Lk-4ti_7IPAe-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontSize=20;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="View" vertex="1">
+          <mxGeometry relative="1" x="0.159" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-32" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="140" width="200" x="1635" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-36" parent="Moik_t-8Lk-4ti_7IPAe-32" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.machine_learning;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="30.17" width="30.17" x="4.91" y="69.83" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="Moik_t-8Lk-4ti_7IPAe-32" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#1ba1e2;strokeColor=#006EAF;dashed=1;fontColor=#ffffff;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;b&gt;LLM: Gemini 3.7 Flash&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;b&gt;Embedding model: gemini-embedding-2&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-44" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="Query" vertex="1">
+          <mxGeometry height="30" width="60" x="-520" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-45" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="Response" vertex="1">
+          <mxGeometry height="30" width="60" x="-520" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-53" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="440" width="1760" x="-220" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=14;fillColor=#faf7fc;strokeColor=#d6c6e1;" value="&lt;b&gt;③ PRODUCT AGENT&lt;/b&gt; · online · LangGraph + Gemini&amp;nbsp;" vertex="1">
+          <mxGeometry height="440" width="1540" x="220" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;prompt_enhancer&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;classify intent&lt;br&gt;rewrite follow-ups&lt;/font&gt;" vertex="1">
+          <mxGeometry height="130" width="190" x="300" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;respond&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;fixed replies: greeting · thanks&lt;br&gt;handoff · off-topic · injection&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="240" x="620" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;clarify&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;&#39;the Orin&#39; → the 7 matching&lt;br&gt;products from the catalog&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="240" x="690" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;agent&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;Gemini plans &amp;amp; writes&lt;br&gt;cites [file p.N]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1020" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;dashed=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="148" width="470" x="990" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;search_products&lt;/b&gt;&lt;br&gt;fuzzy + BM25 + embeddings → RRF" vertex="1">
+          <mxGeometry height="50" width="145" x="1005" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;get_product&lt;/b&gt;&lt;br&gt;all specs + sources" vertex="1">
+          <mxGeometry height="50" width="140" x="1158" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;list_specs&lt;/b&gt;&lt;br&gt;columns, types, units" vertex="1">
+          <mxGeometry height="50" width="145" x="1306" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;find_products&lt;/b&gt;&lt;br&gt;exact filters, &#39;not stated&#39; kept" vertex="1">
+          <mxGeometry height="50" width="145" x="1005" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;compare_products&lt;/b&gt;&lt;br&gt;differences first" vertex="1">
+          <mxGeometry height="50" width="140" x="1158" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;find_alternatives&lt;/b&gt;&lt;br&gt;Gower similarity" vertex="1">
+          <mxGeometry height="50" width="145" x="1306" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;verify&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;numbers ∈ tool results&lt;br&gt;(or derived) · lifecycle vs&lt;br&gt;catalog · citations&lt;/font&gt;" vertex="1">
+          <mxGeometry height="115" width="180" x="1275" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="Moik_t-8Lk-4ti_7IPAe-53" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;Answer&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;cited to datasheet pages&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="170" x="1510" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="Moik_t-8Lk-4ti_7IPAe-53" style="ellipse;html=1;fillColor=#333333;strokeColor=#333333;" value="reply" vertex="1">
+          <mxGeometry height="32" width="32" x="922.22" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="Moik_t-8Lk-4ti_7IPAe-53" style="ellipse;html=1;fillColor=#333333;strokeColor=#333333;" value="reply" vertex="1">
+          <mxGeometry height="32" width="32" x="952" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#7e57c2;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" target="c25" value="greeting · handoff · off-topic · injection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#7e57c2;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="c26" value="ambiguous">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#7e57c2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c27" value="product question (standalone)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c25" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#555555;" target="c38" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#555555;" target="c39" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c27" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#7e57c2;exitX=0.25;exitY=0;entryX=0.17;entryY=1;" target="c28" value="tool calls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#555555;exitX=0.4;exitY=1;entryX=0.75;entryY=0;" target="c27" value="results">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c27" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#7e57c2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c36" value="final answer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c36" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#7e57c2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c37" value="grounded">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="c36" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#7e57c2;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="c27" value="ungrounded → retry once">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1365" y="310" />
+              <mxPoint x="1120" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-15" edge="1" parent="Moik_t-8Lk-4ti_7IPAe-53" source="Moik_t-8Lk-4ti_7IPAe-8" style="edgeStyle=none;curved=0;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.995;exitY=0.63;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="c4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-20.80000000000001" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-30" connectable="0" parent="Moik_t-8Lk-4ti_7IPAe-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontSize=20;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Chat" vertex="1">
+          <mxGeometry relative="1" x="0.5432" y="7" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c29" parent="Moik_t-8Lk-4ti_7IPAe-53" style="text;html=1;align=center;fontSize=12;" value="&lt;b&gt;tools&lt;/b&gt; · Python, no LLM · read-only lookups" vertex="1">
+          <mxGeometry height="22" width="450" x="990" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" edge="1" parent="1" source="Moik_t-8Lk-4ti_7IPAe-50" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.6;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#555555;entryX=0.5;entryY=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;startArrow=classic;startFill=1;" target="c28" value="read-only lookups">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1500" y="500" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-55" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="220" width="900" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="Moik_t-8Lk-4ti_7IPAe-55" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=14;fillColor=#f2f7fd;strokeColor=#b9cfe8;" value="&lt;b&gt;② CATALOG&lt;/b&gt; · Excel is the store" vertex="1">
+          <mxGeometry height="220" width="900" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="Moik_t-8Lk-4ti_7IPAe-55" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#ffffff;strokeColor=#6c8ebf;" value="&lt;b&gt;Products&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;master index: family, reason,&lt;br&gt;ingestion check, links&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110.62857142857143" width="201.20481927710844" x="80.0020481927711" y="69.13857142857142" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="Moik_t-8Lk-4ti_7IPAe-55" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#ffffff;strokeColor=#6c8ebf;" value="&lt;b&gt;Modules 12 · DevKits 3 · Systems 5&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;one row per product,&lt;br&gt;only that family&#39;s columns&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110.62857142857143" width="211.26506024096386" x="358.7373493975904" y="66.99857142857144" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="Moik_t-8Lk-4ti_7IPAe-55" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;verticalAlign=middle;fillColor=#ffffff;strokeColor=#6c8ebf;" value="&lt;b&gt;Sources&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39; color=&#39;#444444&#39;&gt;every value + &lt;b&gt;file + page&lt;/b&gt;&lt;br&gt;(provenance)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110.62857142857143" width="196.17469879518075" x="660.0028915662651" y="66.99857142857144" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-61" edge="1" parent="1" source="c10" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="Moik_t-8Lk-4ti_7IPAe-50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-62" connectable="0" parent="Moik_t-8Lk-4ti_7IPAe-61" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;b&gt;Catelog.xlsx&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0399" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-64" edge="1" parent="1" source="Moik_t-8Lk-4ti_7IPAe-50" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-67" connectable="0" parent="Moik_t-8Lk-4ti_7IPAe-64" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Catalog DF" vertex="1">
+          <mxGeometry relative="1" x="0.0812" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-65" edge="1" parent="1" source="c3" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.032;entryY=0.16;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="Moik_t-8Lk-4ti_7IPAe-50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-66" connectable="0" parent="Moik_t-8Lk-4ti_7IPAe-65" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Req catalog" vertex="1">
+          <mxGeometry relative="1" x="-0.0858" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-68" edge="1" parent="1" source="Moik_t-8Lk-4ti_7IPAe-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.167;entryY=0.561;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;startArrow=classic;startFill=1;" target="Moik_t-8Lk-4ti_7IPAe-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-70" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="165" width="240" x="1380" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-50" parent="Moik_t-8Lk-4ti_7IPAe-70" style="shape=datastore;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="165" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-51" parent="Moik_t-8Lk-4ti_7IPAe-70" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/apps-and-system-logos/1/Excel.svg;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="75.78262786596122" width="75.78262786596122" x="82.11000000000004" y="70.96153846153847" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-69" parent="Moik_t-8Lk-4ti_7IPAe-70" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="Catalouge" vertex="1">
+          <mxGeometry height="30" width="60" x="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-72" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;" value="&lt;div&gt;1. Product Embedding&lt;/div&gt;&lt;div&gt;2.Conversation History&lt;/div&gt;&lt;div&gt;3. Thread_ID&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="220" x="1625" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-73" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="In-Memory Storage" vertex="1">
+          <mxGeometry height="61" width="180" x="1645" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="Moik_t-8Lk-4ti_7IPAe-74" edge="1" parent="1" source="c37" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.15;entryY=0.95;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="Moik_t-8Lk-4ti_7IPAe-72">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
